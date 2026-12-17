@@ -3,8 +3,8 @@
 Let $F$ be a free group of rank $r \ge 2$ and let $\widehat F$ be its pronilpotent completion. Theorem A determines the dimensions and second integral homology of $\widehat F$ as a discrete group.
 
 $$
-\operatorname{cd}_{\mathbb Z}\widehat F
-= \operatorname{hd}_{\mathbb Z}\widehat F = 2,
+\mathrm{cd}_{\mathbb Z}\widehat F
+= \mathrm{hd}_{\mathbb Z}\widehat F = 2,
 \qquad
 H_2(\widehat F;\mathbb Z) \cong \mathbb Z^{(r^{\aleph_0})}.
 $$
