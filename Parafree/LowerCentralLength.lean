@@ -66,7 +66,7 @@ theorem proposition92 [Group.FG G] (h : Genus G m) :
     (m = 0 → lowerCentral G 0 = lowerCentral G 1) ∧
     (m = 1 → lowerCentral G 0 ≠ lowerCentral G 1 ∧ lowerCentral G 1 = lowerCentral G 2) ∧
     (2 ≤ m → (∀ n, lowerCentral G n ≠ lowerCentral G (n+1)) ∧
-      ⁅(⊤ : Subgroup G), residual G⁆ = residual G) := by
+      ⁅(⊤ : Subgroup G), Pro.Homology.Revised.residual G⁆ = Pro.Homology.Revised.residual G) := by
   refine ⟨?_, ?_, fun hm => ⟨fun n he => strict_free hm n ((stable_free h n).mp he), h.perfect⟩⟩
   · rintro rfl
     apply (stable_free h 0).mpr
