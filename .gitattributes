@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.lean text eol=lf
+*.tex text eol=lf
+*.md text eol=lf
+*.pdf binary
+scripts/grouped/headers.json linguist-generated=true
+scripts/grouped/source-map.tsv linguist-generated=true

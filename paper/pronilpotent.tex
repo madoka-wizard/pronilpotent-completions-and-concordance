@@ -1,0 +1,3397 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsfonts,amsthm}
+\usepackage{MnSymbol}
+\usepackage{microtype}
+\usepackage{enumitem,needspace}
+\usepackage[a4paper,textwidth=164mm,textheight=250mm,top=24mm,
+            headheight=15pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage{tikz,booktabs,caption}
+\usetikzlibrary{arrows.meta,calc,decorations.markings}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=5pt}
+\usepackage[unicode,hidelinks,linktoc=section,bookmarksdepth=2]{hyperref}
+\newcommand{\papertitle}{Pronilpotent completions of groups and concordance theory}
+\newcommand{\paperauthors}{Vasily Ionin, Sergei O. Ivanov, Artem Kuzminskiy, Roman Mikhailov}
+\author{\paperauthors}
+\hypersetup{pdftitle={\papertitle},
+  pdfauthor={\paperauthors},
+  pdfsubject={Parafree groups, nilpotent genus, link concordance, free quotients and the homology of free pro-p groups},
+  pdfdisplaydoctitle=true,bookmarksnumbered=true}
+
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}%
+  \setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}%
+  \setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2.4em,
+  topsep=3pt,itemsep=2.5pt,parsep=0pt}
+% Print sections only. Retain the detailed outline in PDF viewers.
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand{\tableofcontents}{%
+  \par\addvspace{3\baselineskip}%
+  \noindent\makebox[\linewidth][c]{%
+    \begin{minipage}{30pc}%
+      \normalfont\fontsize{10}{12}\selectfont
+      {\centering\scshape\contentsname\par}%
+      \vspace{.5\baselineskip}%
+      \renewcommand{\numberline}[1]{\hb@xt@1.78em{##1.\hfil}}%
+      \@starttoc{toc}%
+    \end{minipage}}%
+  \par\addvspace{2.25\baselineskip}}
+\renewcommand*{\l@section}[2]{%
+  \par\noindent\hspace*{1.2em}#1\nobreak\hfill
+  \nobreak\hb@xt@2em{\hfil#2}\par}
+\newcommand{\section@cntformat}{\thesection.\enspace}
+\renewcommand{\@seccntformat}[1]{%
+  \@ifundefined{#1@cntformat}{\csname the#1\endcsname\quad}%
+    {\csname #1@cntformat\endcsname}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {1.1\baselineskip plus .3ex minus .2ex}{.48\baselineskip plus .2ex}%
+  {\centering\normalfont\fontsize{10}{12}\selectfont\scshape}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.0ex plus -.4ex minus -.1ex}{-.65em}{\normalfont\bfseries}}
+\def\ps@paper{%
+  \def\@oddhead{\small\itshape \papertitle\hfil
+      \upshape\thepage}%
+  \let\@evenhead\@oddhead
+  \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\newtheoremstyle{main}{6pt plus 1pt minus 1pt}{6pt plus 1pt minus 1pt}
+  {\itshape}{}{\bfseries}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ \normalfont(#3)}}
+\theoremstyle{main}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{prop}[lemma]{Proposition}
+\newtheorem*{divlem}{Finite division lemma}
+\newtheorem{introcor}{Corollary}[mainthm]
+\renewcommand{\theintrocor}{\themainthm.\arabic{introcor}}
+\theoremstyle{definition}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\step}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
+\newcommand{\Thm}[1]{Theorem~\ref{th:#1}}
+\newcommand{\Cor}[1]{Corollary~\ref{co:#1}}
+\newcommand{\Lem}[1]{Lemma~\ref{le:#1}}
+\newcommand{\Prop}[1]{Proposition~\ref{pr:#1}}
+\newcommand{\Sec}[1]{\S\ref{#1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Fp}{\mathbb F}
+\newcommand{\nil}{\gamma_\omega}
+\newcommand{\ac}{\mathrm{ac}}
+\newcommand{\acy}{\mathrm{acy}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\cd}{\operatorname{cd}}
+\newcommand{\hd}{\operatorname{hd}}
+\newcommand{\pd}{\operatorname{pd}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ldeg}{\deg_{-}}
+\newcommand{\udeg}{\deg_{+}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\ZZ}{\Z_2}
+\newcommand{\Fpro}{\mathcal F}
+\newcommand{\Cset}{\mathcal C}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+% Figures for Applications in topology
+\definecolor{strandA}{gray}{0.03}
+\definecolor{strandB}{gray}{0.44}
+\definecolor{strandC}{gray}{0.65}
+\definecolor{axisstrand}{gray}{0.24}
+\definecolor{guide}{gray}{0.22}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\corank}{\operatorname{corank}}
+\newcommand{\labelpic}[1]{{\sffamily\small\bfseries#1}}
+\newcommand{\side}[2]{\begin{minipage}[c]{#1\linewidth}\centering #2\end{minipage}}
+\tikzset{flow/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\arrow{Stealth[length=2.1mm,width=1.75mm]}}}}}
+% Planar braid closures. A signed digit specifies a generator.
+% Each state stores strand colours in radial order. A copy is offset radially.
+\def\braidarc#1#2#3#4{%
+ \pgfmathsetmacro{\ra}{.48+.92*(#1)+\shiftR}
+ \pgfmathsetmacro{\rb}{.48+.92*(#2)+\shiftR}
+ \pgfmathsetmacro{\rmid}{(\ra+\rb)/2}
+ \pgfmathsetmacro{\mda}{\ra*\sweep*pi/180*.164}
+ \pgfmathsetmacro{\mdb}{\rb*\sweep*pi/180*.164}
+ \pgfmathsetmacro{\mdm}{\rmid*\sweep*pi/180*.164}
+ \pgfmathsetmacro{\dr}{(\rb-\ra)*.25}
+ \draw[draw=#3,line width=\lineWt,line cap=round,#4]
+   (\ba:\ra)
+    .. controls +({\ba-90}:\mda) and
+      ($(\bm:{\rmid-\dr})+({\bm+90}:\mdm)$) .. (\bm:\rmid)
+    .. controls ($(\bm:{\rmid+\dr})+({\bm-90}:\mdm)$)
+       and +({\bb+90}:\mdb) .. (\bb:\rb);}
+\newcommand{\closedbraid}[7]{% mm per unit, angle, signed braid, stages, copies, start colors, stroke
+\begin{tikzpicture}[x=#1mm,y=#1mm,baseline=(current bounding box.center)]
+\edef\lineWt{#7pt}\pgfmathsetmacro{\sweep}{360/(#4)}
+\foreach \c [count=\j] in {#6}{\expandafter\xdef\csname slot\j\endcsname{\c}}
+\foreach \letter [count=\i from 0] in {#3}{
+ \pgfmathsetmacro{\ba}{#2-\i*\sweep}
+ \pgfmathsetmacro{\bb}{\ba-\sweep}
+ \pgfmathsetmacro{\bm}{(\ba+\bb)/2}
+ \pgfmathtruncatemacro{\lo}{abs(\letter)}
+ \pgfmathtruncatemacro{\hi}{\lo+1}
+ \pgfmathtruncatemacro{\oth}{6-\lo-\hi}
+ \pgfmathtruncatemacro{\ov}{\letter>0?\lo:\hi}
+ \pgfmathtruncatemacro{\un}{\letter>0?\hi:\lo}
+ \edef\ca{\csname slot\ov\endcsname}
+ \edef\cb{\csname slot\un\endcsname}
+ \edef\cc{\csname slot\oth\endcsname}
+ \foreach \j in {1,...,#5}{
+ \pgfmathsetmacro{\shiftR}{.242*(\j-(#5+1)/2)}
+ \ifnum#5>1\relax\edef\cc{\ifcase\j\or strandA\or strandB\or strandC\fi}\edef\cb{\cc}\fi
+ \braidarc{\oth}{\oth}{\cc}{}\braidarc{\un}{\ov}{\cb}{}}
+ \foreach \j in {1,...,#5}{
+ \pgfmathsetmacro{\shiftR}{.242*(\j-(#5+1)/2)}
+ \ifnum#5>1\relax\edef\ca{\ifcase\j\or strandA\or strandB\or strandC\fi}\fi
+ \braidarc{\ov}{\un}{\ca}{preaction={draw=white,line width={#7*2.40pt},line cap=butt}}}
+ \expandafter\xdef\csname slot\ov\endcsname{\cb}
+ \expandafter\xdef\csname slot\un\endcsname{\ca}}
+\end{tikzpicture}}
+
+% One band. Variables u,x,y read meridians of the three initial discs.
+% #1 first or second colour, #2 top gap, #3 before surgery
+\newcommand{\upperarc}[3]{%
+ \draw[draw=#1]
+ (0,.25) .. controls (-.35,.25) and (-.42,.54) .. (-.42,.91)
+ .. controls (-.42,1.52) and (-.14,1.78) .. (.53,1.78)
+ -- (2.31,1.78) .. controls (2.83,1.78) and (3.1,1.53) .. (3.1,.94)
+ -- (3.1,-.56) .. controls (3.1,-1.3) and (4.2,-1.3) .. (4.2,-.56)
+ -- (4.2,1.05) .. controls (4.2,2.27) and (3.62,2.8) .. (2.76,2.8)
+ -- (2.72,2.8) \ifnum#2=1 (2.12,2.8)\else --(2.12,2.8)\fi --(.45,2.8)
+ .. controls (-.99,2.8) and (-1.49,2.15) .. (-1.49,.97)
+ .. controls (-1.49,.06) and (-1.1,-.25) .. (0,-.25)
+ \ifnum#3=1 --cycle\fi;}
+\newcommand{\basearc}[2]{%
+ \draw[draw=#1] (7.28,-2.45) \ifnum#2=1 (7.88,-2.45)\else --(7.88,-2.45)\fi
+ .. controls (8.59,-2.45) and (8.95,-1.76) .. (8.95,-.91)
+ --(8.95,.58) .. controls (8.95,1.31) and (7.85,1.31) .. (7.85,.58)
+ --(7.85,-.8) .. controls (7.85,-1.25) and (7.65,-1.48) .. (7.1,-1.48)
+ --(2.9,-1.48) .. controls (2.35,-1.48) and (2.15,-1.25) .. (2.15,-.8)
+ --(2.15,.58) .. controls (2.15,1.31) and (1.05,1.31) .. (1.05,.58)
+ --(1.05,-.91) .. controls (1.05,-1.77) and (1.55,-2.45) .. (2.4,-2.45)
+ -- (7.28,-2.45);}
+\newcommand{\seed}[5]{% first colour, second colour, 0 fused 1 initial 2 guide, top slot,bottom slot
+ \upperarc{#1}{0}{#3}
+ \begin{scope}[shift={(10,0)},xscale=-1]\upperarc{#1}{#4}{#3}\end{scope}
+ \basearc{#2}{#5}
+ \ifnum#3=1
+   \draw[guide,densely dashed,line width=.9pt,->,>=Stealth] (.12,0)--(9.88,0);
+ \else
+   \ifnum#3=2 \fill[strandA,opacity=.135](0,-.25)rectangle(10,.25);\fi
+   \foreach \h in {-.25,.25}{
+   \draw[draw=#1] (0,\h)--(.93,\h) (9.07,\h)--(10,\h);
+   \draw[draw=#1,preaction={draw=white,line width=\halo,line cap=butt}] (.87,\h)--(9.13,\h);}
+   \foreach \p/\c in {1.05/#2,3.10/#1,5.80/#1,8.95/#2}
+   {\draw[draw=\c,preaction={draw=white,line width=\halo,line cap=butt}] (\p,-.477)--(\p,.477);}
+ \fi}
+\newcommand{\twolink}[1]{%
+\begin{tikzpicture}[x=5.68mm,y=5.36mm,line width=1.35pt,line cap=round,line join=round]
+\def\halo{3.75pt}
+\seed{strandA}{strandB}{#1}{0}{0}
+\ifnum#1=1
+ \node[black] at (1.38,2.34){$u$};
+ \node[black] at (8.62,2.34){$x$};
+ \node[black] at (5,-1.94){$y$};
+\else
+ \foreach \pos/\lettr in {1.6/y,3.65/u,6.35/x,8.4/y^{-1}}
+    {\node[black,inner sep=1pt] at (\pos,.649){\scriptsize$\lettr$};}
+ \draw[flow,draw=strandA] (.12,-.25)--(.82,-.25);
+ \draw[flow,draw=strandB] (4.4,-2.45)--(5.6,-2.45);
+\fi
+\end{tikzpicture}}
+\newcommand{\threeblock}{%
+\begin{tikzpicture}[x=4.36mm,y=3.54mm,line width=1.1pt,line cap=round,line join=round]
+\def\halo{2.8pt}
+\foreach \kk/\a/\b/\n/\m in {0/strandA/strandB/1/2,1/strandB/strandC/2/3,2/strandC/strandA/3/1}{
+ \begin{scope}[shift={(0,{-6.56*\kk})}]
+ \seed{\a}{\b}{0}{1}{1}
+ \node[font=\sffamily\bfseries\scriptsize,text=guide,anchor=east] at (-1.62,0){$(\n,\m)$};
+ \end{scope}}
+\foreach \k/\c in {0/strandB,1/strandC}{
+ \begin{scope}[shift={(0,{-6.56*\k})}]
+ \draw[draw=\c] (7.28,-2.45) .. controls (7.58,-2.45) and (7.58,-3.76) .. (7.28,-3.76);
+ \draw[draw=\c] (7.88,-2.45) .. controls (7.58,-2.45) and (7.58,-3.76) .. (7.88,-3.76);
+ \end{scope}}
+\draw[draw=strandA]
+ (7.28,2.8) .. controls (7.85,2.8) and (6.97,4.35) .. (8.32,4.35)
+ --(11.9,4.35) .. controls (13.7,4.35) and (13.78,3.46)..(13.78,2.56)
+ -- (13.78,-15.27) .. controls (13.78,-16.46) and (13.35,-17.12) .. (11.98,-17.12)
+ --(8.32,-17.12) .. controls (6.97,-17.12) and (7.85,-15.57) .. (7.28,-15.57);
+\draw[draw=strandA] (7.88,2.8) .. controls (7.39,2.8) and (8.15,3.62) .. (8.54,3.62)
+ -- (11.7,3.62) .. controls (12.65,3.62) and (13.03,3.42)..(13.03,2.35)
+ --(13.03,-15.08).. controls (13.03,-16.13) and (12.75,-16.39)..(11.71,-16.39)
+ --(8.54,-16.39).. controls (8.15,-16.39) and (7.39,-15.57)..(7.88,-15.57);
+\end{tikzpicture}}
+
+% Seven ordered fingers. Each finger grows towards the viewer before the next.
+% The labels on the descending bank are x,u,y,y,y,y,x.
+\def\bankrows{1/1/x,6/6/y,6/7/xy,2/5/z,1/5/xz,2/6/zy,1/6/xzy}
+\newcommand{\rootlink}{%
+ \seed{axisstrand}{strandC}{0}{0}{0}
+ \foreach \i/\lc/\xp/\yr/\fingerMid in
+ {0/axisstrand/7.7/2.8/1.85,1/axisstrand/2.21/2.8/2.75,2/strandC/3.65/-1.48/3.65,3/strandC/4.55/-1.48/4.55,4/strandC/5.45/-1.48/5.45,5/strandC/6.35/-1.48/6.35,6/axisstrand/8.85/2.8/8.85}{
+  \pgfmathsetmacro{\low}{5+.75*\i}
+  \pgfmathsetmacro{\leftarm}{1.3+.9*\i}
+  \pgfmathsetmacro{\rightarm}{16.1-.9*\i}
+  \draw[white,line width=\halo,line cap=butt] ({\xp-.28},\yr)--({\xp+.28},\yr);
+  \foreach \sg in {-1,1}{
+    \ifnum\sg=-1\def\endarm{\leftarm}\else\def\endarm{\rightarm}\fi
+    \draw[draw=\lc,preaction={draw=white,line width=\halo,line cap=butt}]
+     ({\xp+.28*\sg},\yr)
+     .. controls +({-.12*\sg},0) and +(0,-.24) .. ({\xp+.15*\sg},{\yr+.36})
+     \ifnum\i=0
+     .. controls +(0,.49) and +(.78,0) .. (6.6,{3.97+.15*\sg})
+     -- (2.76,{3.97+.15*\sg})
+     .. controls +(-.55,0) and +(0,-.36) .. ({\fingerMid+.15*\sg},4.57)
+     \else
+     .. controls +(0,.45) and +(0,-.43) .. ({\fingerMid+.15*\sg},{\yr+1.05})
+     -- ({\fingerMid+.15*\sg},{\low-.38})
+     \fi
+     .. controls +(0,.28) and +({-.21*\sg},0) .. ({\fingerMid+.36*\sg},\low)
+     -- ({\endarm-.15*\sg},\low)
+     .. controls +({.09*\sg},0) and +(0,-.13) .. (\endarm,{\low+.24})
+     -- (\endarm,10.2);
+  }
+ }}
+\newcommand{\toplink}[1]{%
+ \foreach \i/\lc in {0/axisstrand,1/axisstrand,2/strandC,3/strandC,4/strandC,5/strandC,6/axisstrand}{
+  \pgfmathsetmacro{\high}{#1+5.25-.71*\i}
+  \pgfmathsetmacro{\leftarm}{1.3+.9*\i}
+  \pgfmathsetmacro{\rightarm}{16.1-.9*\i}
+  \draw[draw=\lc] (\leftarm,#1)--(\leftarm,{\high-.55})
+   ..controls +(0,.4) and +(-.4,0)..({\leftarm+.65},\high)
+   --({\rightarm-.65},\high)
+   ..controls +(.4,0) and +(0,.4)..(\rightarm,{\high-.55})--(\rightarm,10.2);
+ }}
+\newcommand{\axeslink}{%
+\begin{tikzpicture}[x=4.88mm,y=3.52mm,line cap=round,line join=round,line width=1.04pt]
+\def\halo{2.57pt}
+\rootlink
+\toplink{27.3}
+\foreach \i/\lc/\tag in {0/axisstrand/x,1/axisstrand/u,2/strandC/y,3/strandC/y,4/strandC/y,5/strandC/y,6/axisstrand/x}{
+ \draw[draw=\lc] ({1.3+.9*\i},27.3)--({1.3+.9*\i},10.2);
+ \node[font=\small,fill=white,inner sep=.65pt,text=black] at ({1.3+.9*\i},26.4){$\tag$};}
+\foreach \l/\r/\tag [count=\j from 0] in \bankrows {
+ \pgfmathsetmacro{\hty}{24.86-2.23*\j}
+ \pgfmathsetmacro{\axl}{.4+.9*\l-.39}
+ \pgfmathsetmacro{\axr}{.4+.9*\r+.39}
+ \draw[black,line width=1.27pt] (\axl,\hty)
+ .. controls +(0,-.61) and +(-.3,0) .. ({\axl+.39},{\hty-.61})
+ -- ({\axr-.39},{\hty-.61})
+ .. controls +(.30,0) and +(0,-.61) .. (\axr,\hty);
+ \foreach \ix in {\l,...,\r}{
+   \ifnum\ix<3\def\cl{axisstrand}\else\ifnum\ix=7\def\cl{axisstrand}\else\def\cl{strandC}\fi\fi
+   \draw[draw=\cl,preaction={draw=white,line width=3pt,line cap=butt}]
+    ({.4+.9*\ix},{\hty-.99})--({.4+.9*\ix},{\hty-.3});}
+ \draw[black,line width=1.27pt,preaction={draw=white,line width=3.15pt,line cap=butt}]
+ (\axr,\hty) .. controls +(0,.61) and +(.3,0) .. ({\axr-.39},{\hty+.61})
+ -- ({\axl+.39},{\hty+.61})
+ .. controls +(-.30,0) and +(0,.61) .. (\axl,\hty);
+ \draw[guide!70,densely dotted,line width=.44pt] (.50,\hty)--({\axl-.06},\hty);
+ \node[anchor=east,text=black,inner sep=1pt] at (.32,\hty){$\tag$};}
+\draw[axisstrand,flow] (1.3,11.4)--(1.3,10.38);
+\draw[axisstrand,flow] (16.1,10.38)--(16.1,11.4);
+\end{tikzpicture}}
+
+% Expansion of a parallel long knot, no external artwork.
+% The three-strand braid has writhe -4. The four curls have writhe +4.
+\def\getstrand#1{%
+ \pgfmathtruncatemacro{\stidx}{#1}
+ \ifnum\stidx<3\def\lc{axisstrand}\else\ifnum\stidx=7\def\lc{axisstrand}\else\def\lc{strandC}\fi\fi}
+\def\parallelK#1#2{%
+ \foreach \i in {#1,...,#2}{
+ \getstrand{\i}
+ \pgfmathsetmacro{\dd}{.102*(\i-(#1+#2)/2)}
+ \draw[draw=\lc]
+   (\dd,0) arc[start angle=0,end angle=180,radius={.5+\dd}]
+   -- ({-1-\dd},-9.6) arc[start angle=180,end angle=360,radius={.5+\dd}];
+ \draw[draw=\lc] ({2+\dd},0) arc[start angle=180,end angle=0,radius={.5-\dd}];
+ \draw[draw=\lc] ({2+\dd},-9.6) arc[start angle=180,end angle=360,radius={.5-\dd}];}
+ \foreach \s [count=\k from 0] in {-1,-1,-1,-2,1,-2}{
+   \pgfmathtruncatemacro{\bOver}{\s>0?abs(\s)-1:abs(\s)}
+   \pgfmathtruncatemacro{\bUnder}{\s>0?abs(\s):abs(\s)-1}
+   \pgfmathtruncatemacro{\bRest}{3-\bUnder-\bOver}
+   \begin{scope}[shift={(0,{-1.6*\k})}]
+   \foreach \i in {#1,...,#2}{
+     \getstrand{\i}
+     \pgfmathsetmacro{\dd}{.102*(\i-(#1+#2)/2)}
+     \draw[draw=\lc] ({\bRest+\dd},0)--({\bRest+\dd},-1.6);
+     \draw[draw=\lc] ({\bUnder+\dd},0) ..controls +(0,-.64) and +(0,.64).. ({\bOver+\dd},-1.6);}
+   \foreach \i in {#1,...,#2}{
+     \getstrand{\i}
+     \pgfmathsetmacro{\dd}{.102*(\i-(#1+#2)/2)}
+     \draw[draw=\lc,preaction={draw=white,line width=\hK,line cap=butt}]
+      ({\bOver+\dd},0).. controls +(0,-.64) and +(0,.64)..({\bUnder+\dd},-1.6);}
+   \end{scope}}
+ \foreach \k in {0,1,2,3}{
+  \begin{scope}[shift={(0,{-2.4*\k})}]
+   \foreach \i in {#1,...,#2}{
+     \getstrand{\i}
+     \pgfmathsetmacro{\dd}{.102*(\i-(#1+#2)/2)}
+     \draw[draw=\lc] ({4-\dd},-1.565)
+      arc[start angle=180,end angle=360,radius={.5+\dd}]
+      --({5+\dd},-.835)
+      arc[start angle=0,end angle=180,radius={.5+\dd}]
+      ..controls +(0,-.27) and +(0,.98)..({3-\dd},-2.4);}
+   \foreach \i in {#1,...,#2}{
+     \getstrand{\i}
+     \pgfmathsetmacro{\dd}{.102*(\i-(#1+#2)/2)}
+     \draw[draw=\lc,preaction={draw=white,line width=\hK,line cap=butt}]
+      ({3-\dd},0)..controls +(0,-.98) and +(0,.27)..({4-\dd},-1.565);}
+  \end{scope}}}
+\newcommand{\wholelink}{%
+ \begin{tikzpicture}[x=3.38mm,y=2.25mm,line join=round,line cap=round,line width=.54pt]
+ \def\halo{1.48pt}
+ \rootlink
+ \pgfmathsetmacro{\tall}{10.2+16.6*7*.68}
+ \toplink{\tall}
+ \foreach \l/\r/\tag [count=\j from 0] in \bankrows {
+  \begin{scope}[shift={(0,{\tall-16.6*\j*.68})},yscale=.68]
+  \node[anchor=east,inner sep=.8pt,text=guide] at (-.14,-8.3){\footnotesize$\tag$};
+  \pgfmathtruncatemacro{\multp}{\r-\l+1}
+  \ifnum\multp=1\def\penK{.55pt}\def\hK{1.32pt}\else
+  \ifnum\multp=2\def\penK{.24pt}\def\hK{.48pt}\else
+   \def\penK{.185pt}\def\hK{.38pt}\fi\fi
+  \foreach \i in {1,...,7}{
+   \getstrand{\i}
+   \pgfmathsetmacro{\xp}{.4+.9*\i}
+   \ifnum\i<\l\pgfmathsetmacro{\xt}{-.17+.33*\i}\def\skp{1}\else
+   \ifnum\i>\r\pgfmathsetmacro{\xt}{8.55+.275*\i}\def\skp{1}\else
+    \pgfmathsetmacro{\xt}{4.35+.102*(\i-(\l+\r)/2)}\def\skp{0}\fi\fi
+   \ifnum\skp=1
+    \draw[draw=\lc] (\xp,0)..controls +(0,-1.27) and +(0,1.27)..(\xt,-2.62)
+      --(\xt,-13.98)..controls +(0,-1.27) and +(0,1.27)..(\xp,-16.6);
+   \else
+    \draw[draw=\lc,line width=\penK] (\xp,0)..controls +(0,-1.27) and +(0,1.27)..(\xt,-2.62)--(\xt,-3.5);
+    \draw[draw=\lc,line width=\penK] (\xt,-13.1)--(\xt,-13.98)..controls +(0,-1.27) and +(0,1.27)..(\xp,-16.6);
+   \fi}
+  \begin{scope}[shift={(3.35,-3.5)},line width=\penK]\parallelK{\l}{\r}\end{scope}
+  \end{scope}}
+ \end{tikzpicture}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\fontsize{15}{18}\selectfont\bfseries \papertitle\par}
+  \vspace{.75em}
+  {\large\paperauthors\par}
+\end{center}
+\begin{list}{}{\leftmargin=1.4em\rightmargin=1.4em\topsep=4pt}
+\item\small \textbf{Abstract.}
+Let $\widehat{F}$ be the pronilpotent completion of a free group of rank
+$r\ge2$. We prove that, as a discrete group, $\widehat{F}$ has integral
+cohomological dimension two and that $H_2(\widehat{F};\Z)$ is free abelian
+of rank $r^{\aleph_0}$. Every nontrivial finitely generated subgroup
+of $\widehat{F}$ is virtually free-by-cyclic. We deduce the strong
+parafree conjecture.
+A classical link has vanishing Milnor invariants
+if and only if it is concordant to a sublink of a homology boundary
+link. We construct such a sublink that is not concordant to any
+homology boundary link. We also prove that links of even-dimensional
+spheres are slice.
+\end{list}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+Let $F$ be free on a set $\mathcal X$ of cardinality $r$, possibly infinite.
+Write $\gamma_1G=G$, $\gamma_{i+1}G=[G,\gamma_iG]$ and
+$\nil G=\bigcap_{i\ge1}\gamma_iG$. By Magnus' theorem $\nil F=1$,
+so $F$ embeds in its \emph{pronilpotent completion}
+\[
+                    \widehat{F}=\varprojlim_i F/\gamma_iF .
+\]
+For $r\ge2$ this group is uncountable. What can one say about it
+as a discrete group?
+
+Let $H_n(G)$ denote the integral homology of a group $G$.
+By Hopf's formula $H_2(F/\gamma_iF)\cong\gamma_iF/\gamma_{i+1}F$
+for $i\ge2$, with zero transition maps. Thus
+$\varprojlim_i H_2(F/\gamma_iF)=0$, whereas $H_2(\widehat{F})$ is uncountable
+for $r\ge2$ by Bousfield \cite{Bou}. It is not cotorsion either
+\cite{BIM}. Our first theorem determines $H_2(\widehat{F})$ and answers both
+questions of \cite{BIM} about $\cd_{\Z}\widehat{F}$ and $H_3(\widehat{F})$.
+
+\begin{mainthm}\label{th:global}
+If $r\ge2$, then
+\[
+ \cd_{\Z}\widehat{F}=\hd_{\Z}\widehat{F}=2,\qquad H_2(\widehat{F})\cong\Z^{(r^{\aleph_0})}.
+\]
+For every subgroup $B\le \widehat{F}$, the group $H_2(B)$ is free abelian and
+$H_j(B;M)=0$ for every $\Z[B]$-module $M$ and every $j\ge3$.
+\end{mainthm}
+
+Here $M^{(\kappa)}$ denotes the direct sum of $\kappa$ copies of $M$.
+For $r=0,1$ we have $\widehat{F}=F$ and both dimensions equal $r$. For $r\ge2$
+the rank of $H_2(\widehat{F})$ is the cardinality of $\widehat{F}$.
+
+Orr's space $K_\omega$, introduced in the study of transfinite Milnor
+invariants \cite{Or}, is the mapping cone of $BF\to B\widehat{F}$. For finite
+$r$ the free generators normally generate $\widehat{F}$ and give a basis of
+$H_1(\widehat{F})$, so \Thm{global} determines its homotopy type
+(\Sec{sec:homology}).
+
+\begin{introcor}\label{co:orr}
+For $2\le r<\infty$ there is a homotopy equivalence
+\[
+                   K_\omega\simeq\bigvee_{2^{\aleph_0}} S^2 .
+\]
+\end{introcor}
+
+\Needspace{3.5\baselineskip}
+\pdfbookmark[2]{Finitely generated subgroups}{introlocal}
+If $G$ has the lower central quotients of $F$, then $G/\nil G$
+embeds in $\widehat{F}$ (\Sec{sec:local}). This puts Baumslag's parafree
+groups and groups of links with vanishing Milnor invariants within
+reach of the same structure theorem.
+
+\begin{mainthm}\label{th:local}
+Let $G\le \widehat{F}$ be finitely generated.
+\begin{enumerate}
+\item If $G\ne1$, then for every prime $p$ there is a normal subgroup
+$U$ of $p$-power index in $G$ which fits into an exact sequence
+\[
+                  1\longrightarrow K\longrightarrow U
+                  \longrightarrow\Z\longrightarrow1
+\]
+with $K$ free, possibly of infinite rank.
+\item The group $G$ is hyperbolic, locally quasiconvex and virtually
+compact special. It is finitely presented, admits a finite classifying
+space, has $\cd_{\Z}G\le2$ and is linear over $\Z$.
+\end{enumerate}
+\end{mainthm}
+
+The essential assertion is (i). To apply Linton's results
+\cite{Li1,Li2} on finitely generated free-by-cyclic groups, we show
+that $\widehat{F}$ contains no mapping torus of an injective endomorphism of a
+nontrivial finitely generated free group. In particular the kernel
+$K$ in (i) is either trivial or of infinite rank.
+
+\Needspace{3.5\baselineskip}
+\pdfbookmark[2]{Parafree groups}{intropara}
+\subsection*{Parafree groups.}
+A group $Q$ is \emph{parafree of rank $r$} if $\nil Q=1$ and
+$Q/\gamma_iQ\cong F/\gamma_iF$ for all $i$. Baumslag \cite{Ba1}
+introduced these groups in the 1960s in search of a nonfree group
+of cohomological dimension one. Stallings and Swan ruled out that
+possibility. How close to free must a parafree group be?
+
+If $H_1(Q)\cong\Z^{(r)}$ and $H_2(Q)=0$, lifting a basis gives
+a map $F\to Q$ inducing isomorphisms on all lower central quotients
+by Stallings' theorem \cite{St}. Thus $Q$ is parafree if it is
+residually nilpotent. Baumslag's \emph{parafree conjecture}
+\cite[Problem~1, free case]{Ba}, \cite[Problem~17.90]{KN} asks
+for the converse under finite generation. Must $H_2(Q)$ vanish?
+The strong form also asserts that $\cd_{\Z}Q\le2$.
+
+Every parafree $Q$ embeds in $\widehat{F}$, so \Thm{local} gives the following
+\hyperlink{baumslagproof.2}{answers} to Problems~8 and~9 of
+\cite[pp.~11--12]{Ba} for finitely generated parafree groups
+and to Problem~10 in full.
+
+\begin{introcor}\label{co:geometry}
+Every finitely generated parafree group is linear over $\Z$, hyperbolic
+and biautomatic. In a parafree group of arbitrary rank, the intersection
+of any two finitely generated subgroups is finitely generated.
+\end{introcor}
+
+Finite presentability and solvability of the conjugacy problem for
+finitely generated parafree groups settle the free cases of
+Problems~2 and~4. Bridson and Reid \cite{BR} gave counterexamples in
+general. Baumslag \cite[Theorem~3]{Ba} settled the free case of
+Problem~3 on Frattini subgroups. The double coset argument in
+\Sec{sec:pairs} also recovers the answer to Problem~6 given in
+\cite[Theorem~C]{BR}. Every nontrivial finitely generated normal
+subgroup of a finitely generated parafree group has finite index.
+
+Fisher and Klinge \cite[Remark~6.15]{FK} observed that the strong
+conjecture would imply virtual free-by-cyclicity. We deduce the
+\hyperlink{parafreeproof.2}{strong parafree conjecture} from \Thm{local}.
+
+\begin{introcor}\label{co:parafree}
+Every finitely generated parafree group $Q$ has a finite classifying
+space and satisfies
+\[
+               \cd_{\Z}Q\le2,\qquad H_j(Q)=0,\quad j\ge2.
+\]
+\end{introcor}
+
+Finite generation is essential. For $2\le r<\infty$ the group $\widehat{F}$ itself is parafree
+(\Sec{sec:homology}), yet $\Hom(H_2(\widehat{F}),\Z)\ne0$ by \Thm{global}.
+This disproves Conjectures~1 and~2 of \cite[\S1.2]{BIM}. Each nonzero
+class in $H_2(\widehat{F})$ comes from a finitely generated subgroup, since
+a cycle involves only finitely many elements. By \Cor{parafree} the
+inclusion of any such subgroup cannot factor through a finitely
+generated parafree group.
+
+The vanishing of $H_2$ need not pass to subgroups.
+The parafree group $\ang{a,b,t\mid a^2b^2=t^3}$ contains the
+fundamental group of every closed orientable surface of genus
+at least two (\Prop{surface}). Each inclusion kills the fundamental
+class.
+
+\smallskip
+\noindent\textit{Remark.}\enspace
+The parafree conjecture fails for Lie algebras over $\Z$.
+There is a finitely generated parafree Lie ring of rank two with
+nonzero second integral homology \cite[Theorem~B]{IoM}.
+Moreover, if $L$ is a free Lie ring of rank at least two, then
+$\cd_{\Z}\widehat L>2$ by \cite[Theorem~B]{IMZ} and retraction
+onto two generators.
+
+\Needspace{3.5\baselineskip}
+\pdfbookmark[2]{Free pro-p groups}{intropro}
+\subsection*{Free pro-$p$ groups.}
+For $F$ of finite rank and any prime $p$, $\widehat{F}$ embeds in the
+pro-$p$ completion $\Fpro$ of $F$. What happens to \Thm{global}
+if we replace $\widehat{F}$ by $\Fpro$? Already in rank one the additive
+group $\Zp$ of $p$-adic integers has
+\[
+        H_n(\Zp)=\bigwedge\nolimits_{\Z}^{n}\Zp\ne0,\qquad
+        H_n(\Zp;\Fp_p)=0,\quad n\ge2.
+\]
+Indeed, $\Zp\otimes\Q=\Q_p$ has infinite dimension over $\Q$, whereas
+$\Zp/p\Zp$ has dimension one over $\Fp_p$. For $2\le r<\infty$ the
+group $H_2(\Fpro;\Fp_p)$ is uncountable \cite{IM}. In higher
+degrees we show that homology vanishes with finite coefficients.
+With arbitrary coefficients it comes entirely from abelian subgroups.
+
+\begin{mainthm}\label{th:pro}
+Let $\Fpro$ be a free pro-$p$ group of arbitrary rank.
+\begin{enumerate}
+\item For every finite right $\Z[\Fpro]$-module $M$, with no continuity
+assumption on the action,
+\[
+                 H_n(\Fpro;M)=0,\quad n\ge3.
+\]
+\item For every abstract subgroup $G\le\Fpro$ and every right
+$\Z[G]$-module $M$, the inclusions induce an isomorphism
+\[
+ \bigoplus_{[A]} H_n(A;M|_A)
+      \ \xrightarrow{\ \cong\ }\ H_n(G;M),\quad n\ge3,
+\]
+where $A$ runs through representatives of the conjugacy classes of
+noncyclic maximal abelian subgroups of $G$.
+The same map is injective for $n=2$.
+\end{enumerate}
+\end{mainthm}
+
+For $G=\Fpro$ each such $A$ is isomorphic to $\Zp$. Thus for
+$M=\Fp_p$ the source in (ii) is zero even in degree two, and by
+\cite{IM} the map in this degree need not be surjective.
+For \hyperlink{prointproof.2}{integral coefficients} we obtain the following.
+
+\begin{introcor}\label{co:proint}
+The group $H_2(\Fpro;\Z)$ is torsion-free. For $n\ge3$,
+\[
+ H_n(\Fpro;\Z)\cong\bigoplus_{[A]}\bigwedge\nolimits_{\Z}^{n} A ,
+\]
+with the sum as in \Thm{pro}(ii) for $G=\Fpro$.
+In these degrees $H_n(\Fpro;\Z)$ is uniquely divisible.
+\end{introcor}
+
+The finiteness of $M$ in \Thm{pro}(i) is essential even over $\Fp_p$.
+Indeed, $\Zp$ contains $\Z^d$ for every $d$. Inducing the trivial
+$\Fp_p$-module from $\Z^d$ to $\Fpro\ne1$ gives, by Shapiro's lemma,
+a module with nonzero homology in degree $d$.
+
+\Needspace{3.5\baselineskip}
+\pdfbookmark[2]{The nilpotent genus}{introgenus}
+\subsection*{The nilpotent genus.}
+Let us return to the parafree conjecture. Two groups $G$ and $H$
+have the same \emph{nilpotent genus} if $G/\gamma_iG\cong H/\gamma_iH$
+for every $i\ge2$. The isomorphisms need not be compatible. When
+$G$ is free and $H$ is finitely generated and residually nilpotent,
+\Cor{parafree} gives $H_2(H)=0$. Can one replace the freeness of
+$G$ by the single condition $H_2(G)=0$? Baumslag asks this in
+\cite[\S12, Problem~1, pp.~10--11]{Ba}.
+
+\begin{mainthm}[{\hyperlink{genusproof.2}{Generalized Parafree Conjecture}}]\label{th:genus}
+Let $G$ and $H$ be finitely generated residually torsion-free
+nilpotent groups of the same nilpotent genus. Then
+\[
+                       H_2(G)=0\quad\Longleftrightarrow\quad H_2(H)=0 .
+\]
+\end{mainthm}
+
+If $H_1(G)$ is free abelian, the result follows from Stallings'
+theorem and \Cor{parafree}. In general, choose a prime $p$ such
+that $H_1(G)$ has no $p$-torsion. We show in \Sec{sec:genus} that
+$H_2(G)=0$ forces the pro-$p$ completions of both groups to be free.
+For a finitely generated residually $p$ group the freeness of this
+one completion suffices to make $H_2$ vanish (\Prop{oneprime}).
+
+Bridson and Reid \cite[Theorem~A(3)]{BR} showed that finite generation
+of $H_2$ can vary within such a genus. Residual nilpotence alone
+does not suffice for \Thm{genus}. In Remark~\ref{rem:ico} a fibre
+product over the binary icosahedral group gives an inclusion
+$G\into H$ of index $120$ inducing isomorphisms on all lower central
+quotients, yet $H_2(G)\cong\Z^{23}$ and $H_2(H)=0$.
+
+\Needspace{3.5\baselineskip}
+\pdfbookmark[2]{Link groups and localization}{introlinks}
+\subsection*{Link groups.}
+For an oriented $m$-component link $L\subset S^3$ with group $G$,
+all Milnor invariants \cite{Mi1,Mi2} vanish, including those with
+repeated indices, precisely when the preferred longitudes lie in
+$\nil G$. We write $\bar\mu_L=0$. In this case the meridians induce
+isomorphisms $F_m/\gamma_iF_m\cong G/\gamma_iG$ for every finite $i$.
+Thus even when $G$ fails to be residually nilpotent, the completion
+map $F_m\to\widehat{F}_m$ factors through the parafree group
+$G/\nil G$. We first describe what this tells us about $G$.
+
+\begin{mainthm}\label{th:residual}
+Suppose $G$ is finitely generated and $G/\gamma_iG\cong
+F_m/\gamma_iF_m$ for every finite $i$. Then $G/\nil G$ has a finite
+classifying space and $H_j(G/\nil G)=0$ for all $j\ge2$.
+The subgroup $\nil G$ is finitely normally generated in $G$ and
+\[
+ \gamma_{\omega+1}G=[G,\nil G]=\nil G,\qquad
+ \ker(G\to G^{\ac})=\ker(G\to G^{\acy})=\nil G .
+\]
+\end{mainthm}
+
+Here $G^{\ac}$ is Levine's algebraic closure \cite{Le} and
+$G^{\acy}$ the acyclic closure of \cite{Sa}. Applying \Thm{residual}
+to finite stages of the Vogel localization $E(BF_m)$ of a bouquet of $m$
+circles gives the next result. This localization, used by Le Dimet in
+high-dimensional link concordance \cite{LD}, inverts inclusions of
+finite CW pairs with contractible quotient.
+
+\begin{introcor}\label{co:loc}
+There is a homotopy equivalence $E(BF_m)\simeq K(F_m^{\ac},1)$.
+Both $F_m^{\ac}$ and $F_m^{\acy}$ embed naturally in $\widehat{F}_m$
+and have trivial homology in degrees greater than one.
+\end{introcor}
+
+\Needspace{3.5\baselineskip}
+\pdfbookmark[2]{Concordance and slicing}{introconcordance}
+\subsection*{Concordance and slicing.}
+What is the geometric meaning of $\bar\mu_L=0$? It holds for every
+\emph{homology boundary link}, that is, a link whose group maps onto
+the free group of rank equal to the number of components. It persists
+under concordance and passage to sublinks. Levine and Orr ask whether
+these operations account for all such links \cite[\S4.4, (6)]{LO}.
+
+\begin{mainthm}\label{th:links}
+\mbox{}
+\begin{enumerate}
+\item An oriented link in $S^3$ has all Milnor invariants zero if and
+only if it is concordant to a sublink of a homology boundary link.
+This condition is decidable from a link diagram. When it holds,
+Orr's invariant $\theta_\omega$ is zero.
+\item Every smooth link of $2$-spheres in $S^4$ bounds disjoint smooth
+properly embedded $3$-balls in $B^5$. If $G$ is the link group, the
+balls can be chosen so that inclusion of exteriors induces
+$G\onto G/\nil G$.
+\item Every locally flat PL link of $2d$-spheres in $S^{2d+2}$,
+$d\ge1$, is slice in the locally flat PL category.
+\end{enumerate}
+\end{mainthm}
+
+To prove (i), suppose the link has group $G$ and vanishing Milnor
+invariants. Then \Thm{residual} supplies both ingredients of Levine's
+concordance criterion \cite{Le}. The longitudes die in $F_m^{\ac}$ and
+the fundamental class of zero surgery maps through $H_3(G/\nil G)=0$.
+Finite normal generation of $\nil G$ and the identity
+$\nil G=[G,\nil G]$ give a finite certificate for the simultaneous
+vanishing of infinitely many invariants (\Sec{top:milnor}).
+
+Orr's invariant takes values in $\pi_3(K_\omega)$, known to be
+infinitely generated for $m\ge2$ \cite{FM}. In fact this group is
+free abelian of rank $2^{\aleph_0}$ by \Cor{orr} and Whitehead's exact
+sequence (\Sec{sec:homology}), yet links realize only zero.
+
+Cochran asked for a geometric characterization of $\bar\mu_L=0$
+and for a description up to concordance by fusions of boundary links
+\cite[Problem~1.96(A)--(B)]{Kir}. Part~(i) and \cite{CL,COR}
+give the fusion description. It yields one system of surfaces for
+all lengths at once, extending the finite-stage viewpoint of
+\cite{IO} and \cite[\S5.6]{AMY}.
+
+\begin{introcor}\label{co:surfaces}
+An oriented link $L\subset S^3$ has vanishing Milnor invariants if and
+only if its components bound disjoint connected oriented smooth surfaces
+in $B^4$, one per component, such that the preferred normal push-off
+of each surface induces the trivial map on fundamental groups into
+the exterior of their union.
+Any two such systems of the same componentwise genera are smoothly
+concordant relative to $L$.
+\end{introcor}
+
+Parts (ii) and (iii) extend Kervaire's slicing result for knots
+to links \cite[\S4.4, (5)]{LO}. For $2$-spheres we use
+\Thm{residual} in Cochran's slicing theorem \cite{C}. In all
+positive even dimensions we use \Cor{loc} and Le Dimet's theory.
+\Sec{top:cyl} also applies \Thm{residual} to Song's extended
+longitudes \cite[Remark~4.8(2)]{So} and to the lower central length
+of $3$-manifold groups \cite[Problem~3.78(A)]{Kir}.
+
+\Needspace{3.5\baselineskip}
+\pdfbookmark[2]{Free quotients and homology cobordism}{introfree}
+\subsection*{Free quotients and homology cobordism.}
+Let $c(Y)$ be the cut number of a connected $3$-manifold $Y$,
+the largest rank of a free quotient of $\pi_1Y$. For a homology
+handlebody of genus $g$, with the homology of a bouquet of $g$
+circles, Harvey and Tweedy \cite[Questions~1.4--1.5]{HT} ask whether
+$c(Y)\ge2$ for $g\ge3$ and whether $c(Y)\ge\lceil g/2\rceil$.
+Suppose a closed $3$-manifold $M$ admits a map $F_m\to\pi_1M$
+inducing isomorphisms on all lower central quotients.
+Freedman \cite[Problem~3.79]{Kir} asks whether $M$ is integrally
+homology cobordant to a manifold of cut number $m$.
+
+\begin{mainthm}\label{th:freequot}
+\mbox{}
+\begin{enumerate}
+\item For every $g\ge2$ there is a homology handlebody of genus $g$
+and cut number one. The maximal residually nilpotent quotient of its
+fundamental group is a one-ended, torsion-free, hyperbolic, virtually
+compact special parafree group of rank $g$ and corank one.
+\item For each $m\ge2$ there is an $m$-component link $L_m$ whose
+zero surgery $M$ admits a meridian map $F_m\to\pi_1M$ inducing
+isomorphisms on all lower central quotients of finite class.
+Every closed $3$-manifold integrally homology cobordant to $M$
+has cut number one, even for topological cobordisms.
+\item The link $L_2$ is a sublink of a homology boundary link and is
+not locally flat concordant to any homology boundary link.
+\end{enumerate}
+\end{mainthm}
+
+Examples due to Cochran and Orr and to Livingston show that homology
+boundary links need not be concordant to boundary links
+\cite[eq.~(1)]{DHP}. Part~(iii) shows that even up to concordance
+the class of homology boundary links is not closed under passage
+to sublinks, answering \cite[\S4.4, (7)]{LO}.
+Thus the word \emph{sublink} in \Thm{links}(i) is essential.
+
+We start with a ribbon disk exterior whose group has only cyclic
+free images. Its boundary is homology cobordant to a connected sum
+of copies of $S^1\times S^2$. To obstruct free quotients throughout
+a cobordism class we infect the ribbon link. Alexander modules of
+finite covers then constrain the conjugacy classes of seven words.
+A trace argument turns these constraints into a forbidden noncyclic
+free image of the ribbon group.
+
+\Needspace{3.5\baselineskip}
+\pdfbookmark[2]{Acknowledgements}{introack}
+\subsection*{Acknowledgements.}
+We are grateful to K.~Orr for his valuable comments, for stimulating
+discussions, and for his contributions to the field over many years.
+We also thank R.~Magdiev and A.~Semidetnov for helpful discussions
+of the problems addressed in this paper.
+
+\Needspace{2.5\baselineskip}
+\pdfbookmark[2]{AI use statement}{introai}
+\subsection*{AI use statement.}
+AI tools were used in drafting and revising the manuscript.
+
+\section{Finitely generated subgroups}\label{sec:local}
+
+Put $\widehat{F}_{\ge i}=\ker(\widehat{F}\to F/\gamma_iF)$. Then $[\widehat{F}_{\ge i},\widehat{F}_{\ge j}]\le \widehat{F}_{\ge i+j}$ and
+$\widehat{F}_{\ge i}/\widehat{F}_{\ge i+1}\cong\gamma_iF/\gamma_{i+1}F$. By Magnus--Witt the graded
+Lie ring is free on $\mathcal X$. Order the free abelian layers and
+compare at the first difference. This gives a bi-order on $\widehat{F}$ since
+conjugation preserves each initial form. Every nontrivial subgroup
+maps onto $\Z$ via its first nonzero layer.
+
+\begin{lemma}\label{le:finite}
+Nonidentity elements of $\widehat{F}$ have cyclic centralizers. For every
+finitely generated $G\le \widehat{F}$ there is a finite $E\subseteq\mathcal X$
+such that the retraction $\pi_E:\widehat{F}\to\widehat{F(E)}$ is injective on
+$G$. In particular $G$ embeds in a free pro-$p$ group of finite rank
+for every prime $p$.
+\end{lemma}
+\begin{proof}
+If $g\in \widehat{F}_{\ge i}\setminus \widehat{F}_{\ge i+1}$ and $1\ne h\in C_{\widehat{F}}(g)$, their initial
+forms commute. Over $\Q$ they span a line by Shirshov--Witt, since
+an abelian free Lie algebra has dimension at most one. Thus $h$ also
+has degree $i$. Projection embeds $C_{\widehat{F}}(g)$ in the intersection of
+this line with the free abelian layer, which is cyclic.
+
+For finite $E$, $\widehat{F(E)}$ embeds in the free pro-$p$ group
+on $E$ since the nilpotent quotients are residually $p$
+\cite[proof of Proposition~2.1]{JM}. The closure $G_E$ of $\pi_E(G)$
+there is free pro-$p$ of rank bounded by the number of generators of
+$G$. Choose $E$ maximizing
+this rank. For finite $E'\supseteq E$ the epimorphism $G_{E'}\to G_E$
+is then an isomorphism by Hopficity. Thus all these projections have
+the same kernel on $G$. It is trivial since each nilpotent coordinate
+uses only finitely many letters.
+\end{proof}
+
+\subsection*{The universal derivation.}
+Fix $k=\Fp_2$ independently of $p$. Since $\widehat{F}$ is bi-orderable, $k[\widehat{F}]$
+has a Linnell division ring $D$. For $J\le \widehat{F}$ the division closure
+$D_J$ of $k[J]$ in $D$ is the Linnell division ring of $k[J]$
+\cite[\S3]{OS}. We use left modules and put
+\[
+ I_R(J)=\ker(R[J]\to R),\qquad
+ V_J=D\otimes_{k[J]} I_k(J),\qquad d_J(g)=1\otimes(g-1).
+\]
+The vectors $d_J(g)$ have defining relations
+\begin{equation}\label{eq:der}
+                 d_J(gh)=d_J(g)+g\,d_J(h).
+\end{equation}
+Indeed the $g-1$ for $g\ne1$ form a $k$-basis of $I_k(J)$ and
+\eqref{eq:der} encodes the left action. Hence $V_J$ commutes with
+directed unions of groups. Multiplication $V_J\to D$ takes $d_J(g)$
+to $g-1$. Inside $J$ we can compute linear dependence over $D_J$
+before extending scalars to $D$.
+
+Now fix a finitely generated $1\ne G\le \widehat{F}$ and write $d=d_G$. We will use
+\begin{equation}\label{eq:sep}
+    g\ne1,\qquad d(h)\in Dd(g)
+       \quad\Longrightarrow\quad h\in C_G(g).
+\end{equation}
+Indeed $C=C_G(g)$ is cyclic and maximal abelian. Embed $G$ in a free
+pro-$2$ group by \Lem{finite}. Jaikin-Zapirain and Morales
+\cite[Proposition~2.10]{JM}, with both subgroups equal to $G$, show that
+$I_k(G)/k[G] I_k(C)$ embeds in its extension of scalars to $D_G$.
+Their division ring agrees with ours by Hughes-free uniqueness
+\cite[\S3]{OS}. The extended quotient kills $d(g)$, hence also
+$d(h)$. Thus $h-1\in k[G] I_k(C)$, which means $hC=C$ in $k[G/C]$.
+
+\subsection*{Division in one variable.}
+Let $U\trianglelefteq G$ have finite index and let $\psi:U\onto\Z$.
+Write $U=K\rtimes\ang t$, with $K=\ker\psi$ and $\psi(t)=1$. By
+\cite[Lemmas~3.1--3.2]{OS}, for representatives $s$ of the cosets $Us$,
+\[
+ D_G=\bigoplus_s D_U s,\qquad
+ D_U=\operatorname{Frac} D_K[t^{\pm1};\sigma],\qquad
+ \sigma(a)=tat^{-1}.
+\]
+Write $\ldeg$ and $\udeg$ for the lowest and highest degrees.
+For $x=f g^{-1}\ne0$ put $\deg_{\pm}(x)=\deg_{\pm}(f)-\deg_{\pm}(g)$.
+The extreme terms are the corresponding right quotients of terms.
+Common right denominators show these are well defined.
+Put $\ldeg(0)=+\infty$ and $\udeg(0)=-\infty$.
+
+For $a\in\Z$ let $L_a x$ and $H_a x$ be the unique Laurent polynomials
+satisfying
+\begin{equation}\label{eq:cuts}
+ \udeg(L_a x)<a\le\ldeg(x-L_a x),\qquad
+ \udeg(x-H_a x)<a\le\ldeg(H_a x).
+\end{equation}
+For $L_a$ subtract the lowest term until the lowest degree is at least
+$a$. For $H_a$ start at the highest term. Both divisions are finite
+and linear over $D_K$ on either side. The sum $\pi=L_0+H_0$ fixes Laurent
+polynomials and satisfies $\ldeg(x-\pi x)\ge0$ and $\udeg(x-\pi x)<0$.
+
+\begin{lemma}\label{le:char}
+Let $G\ne1$ be a finitely generated subgroup of a free pro-$p$ group
+and suppose $D_G$ exists. For any finite $\mathcal L\subset D_G$
+there are $U,\psi$ as above with $[G:U]$ a power of $p$ and
+\begin{equation}\label{eq:parts}
+ sx=\sum_v x_{sv}v,\qquad L_a x_{sv},\,H_a x_{sv}\in k[U],\quad x\in\mathcal L,\quad a\in\Z.
+\end{equation}
+For some $N\trianglelefteq G$ with $N\le K$, $G/N$ has a finite subnormal series with infinite cyclic factors.
+\end{lemma}
+See the \hyperref[sec:choice]{Appendix} for the proof.
+For $G\le \widehat{F}$ any prime $p$ works by \Lem{finite}.
+
+\subsection*{The tree.}
+For $A\le G$ let
+\[
+ L=\{g\in G\mid d(g)\in\Span_D d(A)\}.
+\]
+The identity $d(h^{-1}g)=h^{-1}(d(g)-d(h))$ gives $A\le L\le G$.
+
+\begin{lemma}\label{le:trees}
+Let $1\ne G\le \widehat{F}$ be finitely generated and $A\le G$. For any finite
+$\mathcal L\subset D_G$ we can choose $U,\psi$ in \Lem{char} so that
+$K$ is free and $G/L$ embeds $K$-equivariantly in the vertex set of
+a tree with trivial edge stabilizers.
+\end{lemma}
+\begin{proof}
+Choose $D_G$-coordinates adapted to the span of $d(A)$. Enlarge
+$\mathcal L$ by the coordinates of $d$ on a finite generating set
+of $G$ and apply \Lem{char}. In the coset basis write $b(g)\in D_U^q$
+for $d(g)$. Then $b(ug)=b(u)+ub(g)$ for $u\in U$. By \eqref{eq:der}
+the entries of $b(g)$ are $k[U]$-linear combinations of the $x_{sv}$
+and satisfy \eqref{eq:parts} since $t$ shifts the cut by one.
+
+\step{The map to a free module}
+Choose a common right denominator $f$ for the $x_{sv}$.
+Shift its degrees into $[0,a]$. Then every $b(g)f$ is a Laurent
+polynomial. Put
+\begin{equation}\label{eq:cut}
+    \tau z=(L_a z,H_0 z),\qquad \tau b(g)\in Y=k[U]^q\oplus k[U]^q .
+\end{equation}
+For $z$ in the $D_K$-span of $b(G)$, $\tau z=0$ forces
+$\ldeg(zf)\ge a$ and $\udeg(zf)<a$ in each coordinate.
+Since $zf$ is a polynomial, $z=0$.
+
+\step{Stabilizers}
+Since $Y$ is free over $k[K]$, the affine action $u\cdot y=\tau b(u)+uy$
+is the vertex action of a tree with finite, hence trivial, edge
+stabilizers \cite[Example~5.3, Theorem~5.4]{DD}. If $u,v\ne1$ fix $y$, then
+\[
+        (u-1)^{-1}\tau b(u)=-y=(v-1)^{-1}\tau b(v).
+\]
+By $D_K$-linearity and injectivity of $\tau$ on this span,
+$(u-1)^{-1}d(u)=(v-1)^{-1}d(v)$. By \eqref{eq:sep} the stabilizer
+is abelian, hence cyclic in $\widehat{F}$. Thus $K$ is free \cite[I, \S5]{Se}.
+
+Now project away from the span of $d(A)$ in the chosen basis and repeat.
+The same denominator proves injectivity of $\tau$ on the projected
+span. Thus $g,h$ give the same vertex precisely when
+$d(g)-d(h)\in\Span_D d(A)$, or equivalently $gL=hL$.
+In this second tree the vertex stabilizers need not be abelian.
+They are free as subgroups of $K$, which suffices for \eqref{eq:tree}.
+\end{proof}
+
+\begin{proof}[Proof of \Thm{local}]
+The assertion about $U$ follows by taking $A=1$ in \Lem{trees}.
+Since $K$ is free and $U/K$ is infinite cyclic, $\cd_{\Z}U\le2$.
+For any $\Z[G]$-module $M$ and $j>2$, restriction and corestriction
+give $[G:U]\,H^j(G;M)=0$. Taking $p=2,3$
+gives coprime indices, so $\cd_{\Z}G\le2$.
+
+To apply Linton's criterion we exclude a mapping torus $J\le \widehat{F}$
+of an injective endomorphism of a nontrivial finitely generated
+free group. Write its defining relations as $sx_i=w_i(x)s$ and
+let $\lambda:J\onto\Z$ send $s$ to $1$ and the $x_i$ to $0$.
+Differentiation gives
+\[
+       s\,d_J(x_i)=d_J(w_i)+(w_i-1)d_J(s).
+\]
+Take coordinates over $D_J$ modulo the span of $d_J(s)$. If any
+$d_J(x_i)$ survives, choose a coordinate of maximal $s$-degree among
+all their nonzero coordinates. Multiplication by $s$ raises this degree
+by one, whereas $d_J(w_i)$ is a $k[\ker\lambda]$-linear combination
+of the $d_J(x_j)$. This is impossible. Thus by \eqref{eq:sep} every
+$x_i$ lies in $C_J(s)\cap\ker\lambda=1$, since $C_J(s)$ is cyclic.
+
+Now $U=K\rtimes\Z$ is finitely generated. For $K\ne1$ Linton's
+criterion \cite[Corollary~1.2]{Li1} gives hyperbolicity and local
+quasiconvexity of $U$ and \cite[Corollary~1.5]{Li2} gives virtual
+compact specialness. Both results allow infinite-rank free kernels.
+The case $K=1$ is immediate. These conclusions pass to $G$ by finite
+index. For local quasiconvexity, intersect a finitely generated subgroup
+with $U$ and use the quasi-isometric inclusions of finite-index subgroups.
+As $G$ is torsion-free, a Rips complex at sufficiently large scale
+gives a finite classifying space \cite[III.$\Gamma$]{BH}.
+
+By Haglund--Wise \cite{HW} a finite-index subgroup $G_0\le G$ embeds
+in a right-angled Artin group, hence in $\GL_d(\Z)$. The induced
+representation on $\Z[G]\otimes_{\Z[G_0]}\Z^d$ is faithful. A kernel
+element fixes the summand indexed by $G_0$, so lies in $G_0$ and acts
+trivially on $\Z^d$. The case $G=1$ is immediate.
+\end{proof}
+
+\Needspace{3.5\baselineskip}
+\pdfbookmark[2]{Baumslag's problems}{baumslagproof}
+\begin{proof}[Proof of \Cor{geometry}]
+Let $Q$ be parafree of rank $r$. Lift a basis of $H_1(Q)$ to
+obtain a map $F\to Q$. For each $i\ge2$, compose the induced map
+$F/\gamma_i F\to Q/\gamma_i Q$ with any isomorphism back to
+$F/\gamma_i F$. The composite is invertible on the abelianization,
+hence on every lower central layer by Magnus--Witt. Indeed, the
+associated graded Lie ring is free on the first layer, truncated in
+degrees $\ge i$. Induction up the central extensions shows that the
+composite is an automorphism. This works for infinite $r$ as well.
+Taking inverse limits gives $Q\into\widehat Q\cong \widehat{F}$ since $\nil Q=1$.
+
+If $Q$ is finitely generated, \Thm{local} gives integral linearity,
+hyperbolicity and finite presentability. Hyperbolic groups are
+biautomatic and have solvable conjugacy problem
+\cite[\S\S5.2, 6.3]{HRR}. More generally, every finitely generated
+subgroup of $\widehat{F}$ has trivial Frattini subgroup by Kapovich \cite{Ka}
+and torsion-freeness.
+
+For finitely generated $A,B\le Q$, apply \Thm{local} to $\ang{A,B}$.
+Both subgroups are quasiconvex in this group. Along a geodesic joining
+two points of $A\cap B$, every vertex is within a fixed distance of
+some $a\in A$ and some $b\in B$. There are only finitely many possible
+values of $a^{-1}b$. Choose one pair $(a_0,b_0)$ for each value.
+Then $aa_0^{-1}=bb_0^{-1}\in A\cap B$ is uniformly close to the vertex.
+Thus $A\cap B$ is quasiconvex and is generated by the bounded steps
+obtained by replacing successive vertices by nearby intersection points.
+\end{proof}
+
+\Needspace{3.5\baselineskip}
+\pdfbookmark[2]{Cyclic covers}{cycliccovers}
+\begin{lemma}\label{le:cyclic}
+Let $X$ be finitely generated with free pro-$p$ completion.
+Suppose $U\trianglelefteq X$ has $p$-power index and
+$U=K\rtimes\ang t$ with $K$ free and $\ang t\cong\Z$.
+Then $H_2(U)=0$. If $H_3(X;\Fp_p)=0$, then $H_2(X)=0$.
+\end{lemma}
+\begin{proof}
+Put $k=\Fp_p$ and write $b_j$ for Betti numbers over $k$.
+For $n\ge0$ set $U_n=K\rtimes\ang{t^{p^n}}$. We shall show that
+$b_2(U_n)=p^n b_2(U)$ and that these numbers are bounded.
+
+The pro-$p$ completions of $U_n$ and $U$ are their closures in the
+free pro-$p$ completion of $X$, with indices preserved. Indeed,
+if $B\trianglelefteq A$ has $p$-power index, any normal subgroup of
+$p$-power index in $B$ contains one normal in $A$ of $p$-power
+index. Just intersect its finitely many $A$-conjugates, all normal
+in $B$. Apply this twice to $U_n\trianglelefteq U\trianglelefteq X$.
+Since $b_1$ is the generator rank of the pro-$p$ completion, the
+Schreier formula gives
+\[
+                 b_1(U_n)-1=p^n(b_1(U)-1).
+\]
+Let $M=H_1(K;k)$, with $t$ acting by conjugation, and put
+$f_n=t^{p^n}-1$. Since $K$ is free, the homology sequence for
+$U_n$ gives
+\[
+      b_1(U_n)-1=\dim_k M/f_nM,\qquad
+      b_2(U_n)=\dim_k\ker(f_n:M\to M).
+\]
+Choose a finite subset of $K$ that together with $t$ generates $U$.
+Its conjugates by powers of $t$ generate $K$, so $M$ is finitely
+generated over the principal ideal domain $R=k[t^{\pm1}]$. Write
+$M=R^d\oplus M_0$ with $\dim_k M_0<\infty$. On $M_0$ the kernel
+and cokernel of $f_n$ have equal dimension. On $R$ their dimensions
+are $0$ and $p^n$. Hence
+\[
+ b_2(U_n)=b_1(U_n)-1-p^nd=p^n b_2(U),
+ \qquad b_2(U_n)\le\dim_k M_0 .
+\]
+Thus $H_2(U;k)=0$. Since $H_2(U)\cong H_1(K)^{\ang t}$ is free
+abelian and $H_2(U)/pH_2(U)$ embeds in $H_2(U;k)$, we get $H_2(U)=0$.
+
+Transfer gives $[X:U]H_2(X)=0$.
+If $H_3(X;k)=0$, the coefficient sequence makes multiplication by $p$
+injective on $H_2(X)$, so $H_2(X)=0$.
+\end{proof}
+
+\Needspace{3.5\baselineskip}
+\pdfbookmark[2]{Proof of the strong parafree conjecture}{parafreeproof}
+\begin{proof}[Proof of \Cor{parafree}]
+For $Q\ne1$ take $U$ as in \Thm{local}(i). The map $F_r\to Q$ above
+induces an isomorphism on pro-$p$ completions since every finite
+$p$-group is nilpotent. By \Thm{local}(ii), $\cd_{\Z}Q\le2$.
+Thus \Lem{cyclic} gives $H_2(Q)=0$, as required.
+\end{proof}
+
+\Needspace{3.5\baselineskip}
+\pdfbookmark[2]{Surface subgroups}{surfacegroups}
+\begin{prop}\label{pr:surface}
+Baumslag's parafree group $\ang{a,b,t\mid a^2b^2=t^3}$ of rank two
+contains the fundamental group of every closed orientable surface
+of genus at least two.
+\end{prop}
+\begin{proof}
+For parafreeness see \cite[\S6, p.~5]{Ba}, replacing the third
+generator by its inverse. Write $w=a^2b^2$. The group is the amalgam
+$F(a,b)*_{\ang w}\ang t$ with $w=t^3$. Let $H$ be the kernel of the
+map $F(a,b)\to\Z/2$ sending both $a$ and $b$ to $1$.
+The Schreier basis $a^2,ba^{-1},ab$ has product $w$. Hence
+$z=a^2$, $x=ab$ and $w$ also form a free basis of $H$.
+
+Since $t$ centralizes $w$, the inclusion of $H$ extends to
+\[
+ \ang{H,s\mid sws^{-1}=b^{-1}wb}\longrightarrow F(a,b)*_{\ang w}\ang t,
+ \qquad s\longmapsto b^{-1}t.
+\]
+As $b^{-1}wbw^{-1}=b^{-1}a^2ba^{-2}$, the relation in our basis is
+\[
+                  sws^{-1}w^{-1}=x^{-1}zxz^{-1},
+\]
+the genus-two surface relation.
+
+To check injectivity, substitute $b^{-1}t$ for $s$ in a reduced HNN
+word. In $shs^{-1}$ and $s^{-1}hs$ the elements between opposite
+powers of $t$ are $h$ and $bhb^{-1}$, respectively. Neither lies in
+$\ang w$ by reducedness. Between equal powers we find $hb^{-1}$ or $bh$,
+both outside $H\supset\ang w$. Thus any word containing a stable
+letter stays reduced in the amalgam. The normal form theorem gives
+the required embedding in genus two. A connected cyclic cover of
+degree $g-1$ of a genus-two surface has genus $g$.
+\end{proof}
+
+\section{Relative augmentation modules}\label{sec:pairs}
+Let $A\le G\le \widehat{F}$, with $G$ finitely generated. For $R=\Z$ or $k$ put
+\[
+ T_R(G,A)=I_R(G)/R[G] I_R(A) \cong \ker\bigl(R[G/A]\to R\bigr).
+\]
+Here $R[G] I_R(A)\cong R[G]\otimes_{R[A]} I_R(A)$ by exactness of induction.
+
+\begin{lemma}\label{le:descent}
+Let $U,K,N$ be as in \Lem{char}. If an $R[G]$-module $M$ is projective
+over $R[K]$, then $\pd_{R[G]}M\le1$. For $R=k$ we also have
+$\Tor_1^{k[G]}(D_G,M)=0$.
+\end{lemma}
+\begin{proof}
+For $U=K\rtimes\ang t$ we have the exact sequence
+\begin{equation}\label{eq:shift}
+ 0\longrightarrow R[U]\otimes_{R[K]}M
+   \xrightarrow{\rho-1} R[U]\otimes_{R[K]}M \longrightarrow M\longrightarrow0,
+ \qquad \rho(u\otimes v)=ut\otimes t^{-1}v .
+\end{equation}
+Identify $t^j\otimes v$ with $t^jv$ in the $j$th copy of $M$.
+Then $\rho$ is the shift and the last map is summation. The induced
+modules are projective, so $\pd_{R[U]}M\le1$. Since $N\le K$ and $R[K]$
+is free over $R[N]$, the restriction of $M$ to $N$ is projective.
+Along the cyclic factors from $N$ to $G$, \eqref{eq:shift} raises the
+bound by at most one per step. Thus $d=\pd_{R[G]}M$ is finite.
+
+If $d>1$, write any $R[G]$-module $L$ as a quotient of
+$R[G]\otimes_{R[U]}L$ by multiplication. Since $\Ext^{d+1}_{R[G]}(M,-)=0$,
+this gives a surjection
+\[
+     0=\Ext^d_{R[U]}(M,L)\cong\Ext^d_{R[G]}(M,R[G]\otimes_{R[U]}L)
+                       \onto\Ext^d_{R[G]}(M,L)
+\]
+by Shapiro's lemma, as finite-index induction equals coinduction.
+This contradicts the definition of $d$.
+
+For $R=k$, the skew Laurent ring $D_K[t^{\pm1};\sigma]$ is isomorphic
+to $D_K\otimes_{k[K]}k[U]$ as a right $k[U]$-module. Thus
+$\Tor_1^{k[U]}(D_K[t^{\pm1};\sigma],M)=\Tor_1^{k[K]}(D_K,M)=0$.
+The Ore localization $D_U$ is flat over this ring. Hence
+$\Tor_1^{k[U]}(D_U,M)=0$, which proves the claim since
+$D_G\cong D_U\otimes_{k[U]}k[G]$ as right $k[G]$-modules.
+\end{proof}
+
+We use two elementary observations. First, if a nonempty $K$-set
+$X$ embeds in the vertices $Y$ of a tree with trivial edge
+stabilizers and free stabilizers on $Y\setminus X$, then
+\begin{equation}\label{eq:tree}
+                     \ker(R[X]\to R)\ \text{is projective over }R[K] .
+\end{equation}
+Indeed, $\ker(R[Y]\to R)$ is free on oriented edge orbits, and
+the quotient by $\ker(R[X]\to R)$ is $R[Y\setminus X]$. Each
+complementary orbit module has projective dimension at most one
+by induction from its stabilizer. We may also adjoin free orbits to
+$Y$, since this adds free summands to the augmentation kernel.
+
+Second, for $J\le \widehat{F}$, a projective $k[J]$-module $M$ with
+$\dim_D(D\otimes_{k[J]}M)<\infty$ is finitely generated. Embed $M$
+as a summand of a free module. A basis of the extended summand uses
+only finitely many coordinates. Since $k[J]\into D$, the original
+summand lies in that finite subsum and is its image under the retraction.
+
+\begin{lemma}\label{le:span}
+The subgroup $L=\{g\in G\mid d_G(g)\in\Span_D d_G(A)\}$ is finitely
+generated. The map $V_L\to V_G$ is injective with image $\Span_D d_G(A)$.
+Moreover $\Tor_1^{k[G]}(D,I_k(G))=0$.
+\end{lemma}
+\begin{proof}
+Assume $G\ne1$. Apply \Lem{trees} with $p=2$. By \eqref{eq:tree} and \Lem{descent},
+\[
+ \pd_{R[G]}T_R(G,L)\le1,\qquad \Tor_1^{k[G]}(D,T_k(G,L))=0 .
+\]
+Tensoring the defining sequence over $k[G]$ with $D$ therefore embeds
+$V_L$ in $V_G$. Its image is $\Span_D d_G(A)$ by the definition of $L$
+and the inclusion $A\le L$.
+
+Choose a finite free module mapping onto $I_k(G)$ and let $M$ be the
+kernel of its composite onto $T_k(G,L)$. The dimension bound makes
+$M$ projective and the Tor vanishing makes $D\otimes_{k[G]} M$
+finite-dimensional. Thus $M$ and its image $k[G] I_k(L)$ are finitely
+generated. Some finite list $\ell_i-1$ with $\ell_i\in L$ therefore
+generates $k[G] I_k(L)$. Projecting to $k[G/\ang{\ell_i}]$ shows that
+every $\ell\in L$ belongs to $\ang{\ell_i}$.
+
+Taking $A=1$ gives $L=1$ since $d_G(g)$ maps to $g-1$. This proves
+the last assertion.
+\end{proof}
+
+\begin{prop}\label{pr:pair}
+Suppose $A$ is finitely generated and $V_A\to V_G$ is an isomorphism.
+Then $\pd_{R[G]}T_R(G,A)\le1$ for $R=k,\Z$, and
+\begin{equation}\label{eq:acyclic}
+          D\otimes_{k[G]}T_k(G,A)=0=\Tor_1^{k[G]}\bigl(D,T_k(G,A)\bigr).
+\end{equation}
+\end{prop}
+\begin{proof}
+Assume $A\ne G$ and write $T=T_k(G,A)$. Apply $D\otimes_{k[G]}-$ to
+\[
+ 0\longrightarrow k[G]\otimes_{k[A]}I_k(A)\longrightarrow I_k(G)
+     \longrightarrow T\longrightarrow0 .
+\]
+The isomorphism $V_A\to V_G$ and \Lem{span} give \eqref{eq:acyclic}.
+A finite presentation of $G$ gives one of $I_k(G)$. Adding $a-1=0$
+for generators $a$ of $A$ gives a finite presentation of $T$.
+
+\step{A finite presentation over $k[K]$}
+Take a free resolution $C_*\to T$ finite in degrees zero and one.
+By \eqref{eq:acyclic}, over $D_G$ the complex $C_*$ is exact in these
+degrees, since extension to $D$ is faithful. Choose maps $\eta_i$ over
+$D_G$ with
+\[
+          \partial\eta_0=1,\qquad \partial\eta_1+\eta_0\partial=1.
+\]
+Apply \Lem{trees} for $p=2$ to the entries of $\eta_0,\eta_1$.
+Only finitely many entries are nonzero even if $C_2$ has infinite
+rank. The proof of the lemma enlarges this finite set before
+applying \Lem{char}.
+In coset bases over $k[U]$, \eqref{eq:parts} gives $k[K]$-linear maps
+$s_i=\pi\eta_i:C_i\to C_{i+1}$.
+
+Put $e=1-\partial s-s\partial$ in degrees zero and one. Then
+$e_0\partial=\partial e_1$ and $e_0$ induces the identity on $T$.
+Since $\pi$ fixes polynomials, on $C_i$ we have
+\[
+               e_i=\pi\partial(1-\pi)\eta_i .
+\]
+The finitely many relevant boundary entries have degrees in some
+$[-b,b]$. Each coordinate $z$ of $(1-\pi)\eta_i(x)$ satisfies
+$\ldeg(z)\ge0$ and $\udeg(z)<0$. Thus $\pi$ after $\partial$ retains
+only degrees in $[-b,b)$, so $e_i(C_i)$ lies in a finite free
+$k[K]$-summand $F_i$ of $C_i$.
+
+Enlarge $F_0$ by finitely many basis vectors to contain $\partial F_1$.
+Since $e_0$ induces the identity on $T$, the map $F_0\to T$ is onto and
+\[
+ \ker(F_0\to T)=(1-e_0)F_0+\partial F_1 .
+\]
+Indeed both terms lie in the kernel, and for $x=\partial y\in F_0$
+we have $x=(1-e_0)x+\partial e_1y$. This gives a finite presentation
+of $T$ over $k[K]$.
+
+\step{Moving a finite presentation}
+Only finitely many elements of $K$ occur in the presentation matrix.
+They generate a subgroup $B\le K$, and for a $k[B]$-module $T_0$ we have
+\[
+              T|_K\cong k[K]\otimes_{k[B]}T_0 .
+\]
+Multiplication by $t^n$ on $T$ gives a second description, induced
+from $t^nBt^{-n}$ with the transported action on $T_0$.
+
+Only finitely many double cosets $BgB$ in $U$ satisfy
+$B\cap gBg^{-1}\ne1$. Indeed, $B$ is quasiconvex in the hyperbolic
+group $U$ by \Thm{local}. In a nontrivial intersection choose $b$
+of arbitrarily large word length, using torsion-freeness.
+In the geodesic quadrilateral $(1,b,bg,g)$ the midpoint of $[1,b]$
+must be uniformly close to $[g,bg]$ once $|b|/2$ exceeds $|g|$ by
+more than the thinness constant. These two sides lie uniformly
+close to $B$ and $gB$. Hence $BgB$ contains a representative of
+uniformly bounded length.
+
+Since $\psi(B)=0$, for large $n$ none of these double cosets meets
+$Kt^n$. Equivalently $B$ acts freely on $K/(t^nBt^{-n})$. The second
+description of $T$ now makes $T|_B$ free over $k[B]$, by taking a
+$k$-basis in one fiber per orbit and translating it.
+In the first description the fiber over $B$ is a $k[B]$-summand
+isomorphic to $T_0$. Thus $T_0$ is projective, and induction gives
+projectivity of $T|_K$.
+
+\step{Integral coefficients}
+Apply \cite[Theorem~5.4]{DD} to the projective $k[K]$-module $T$ with
+derivation $u\mapsto uA-A$. The resulting affine vertex set contains
+$G/A$ by $gA\mapsto gA-A$. Formula~\eqref{eq:tree} gives projectivity
+of $T_{\Z}(G,A)$ over $\Z[K]$. Now \Lem{descent} gives both bounds.
+\end{proof}
+
+\section{The integral resolution}\label{sec:global}
+
+To pass from finitely generated subgroups to $\widehat{F}$ we need the
+following stabilization result.
+
+\begin{lemma}\label{le:stable}
+Let $\Lambda=k[\widehat{F}]$. Suppose $(J_i)$ is a directed increasing family of
+projective submodules of $\Lambda^n$, $n<\infty$, such that each
+inclusion induces an isomorphism $D\otimes_\Lambda J_i\to D^n$.
+Then the union equals some $J_i$.
+\end{lemma}
+\begin{proof}
+Choose a basis $b_1,\ldots,b_n$ of $D^n$ in one member $J_0$
+and restrict to the cofinal family containing $J_0$. Write $\mathcal B$ for
+the matrix with these rows.
+
+\step{A nilpotent quotient}
+Apply the \hyperref[sec:choice]{finite division lemma} of the Appendix
+to the entries of $\mathcal B^{-1}$ in $D$. Use finite series in $\widehat{F}$ with
+infinite cyclic central factors. Such a series ending at $N$ can
+always be continued to separate any finite subset of $N$. Indeed,
+some projection $\widehat{F}\to F(E)/\gamma_i F(E)$ with $E$ finite separates
+the subset. Pull back a central series with infinite cyclic factors
+of this free nilpotent group to $N$, omitting repetitions.
+
+For the resulting last term $N$, put $S=D_N*(\widehat{F}/N)\subseteq D$.
+This iterated skew Laurent polynomial ring over $D_N$ is left
+Noetherian. For the subring $R$ generated by $\Lambda$ and the
+entries of $\mathcal B^{-1}$ the lemma gives
+\begin{equation}\label{eq:intersection}
+                           R\cap S=\Lambda.
+\end{equation}
+
+\step{Recovering the original submodule}
+We claim that $J_i=SJ_i\cap\Lambda^n$ for every $i$.
+By \Sec{sec:pairs}, $J_i$ is finitely generated. Choose a split
+embedding $j:J_i\to\Lambda^q$. Our hypothesis extends it to
+$\bar j:D^n\to D^q$. Its matrix is $\mathcal B^{-1}$ times the matrix with
+rows $j(b_\ell)$, so $\bar j(\Lambda^n)\subseteq R^q$. Also
+$\bar j(SJ_i)\subseteq S^q$. By \eqref{eq:intersection},
+$\bar j(SJ_i\cap\Lambda^n)\subseteq\Lambda^q$. Applying the retraction
+gives the claim, since its extension to $D$ is left inverse to $\bar j$.
+
+The $SJ_i$ stabilize by Noetherianity, hence so do the $J_i$.
+\end{proof}
+
+\subsection*{Choosing the subgroups.}
+Choose $X\subset \widehat{F}$ such that $d_{\widehat{F}}(X)$ is a basis of $V_{\widehat{F}}$.
+For each $x\in \widehat{F}$ there is a finite $X_x\subset X$ and a finitely
+generated subgroup $B_x$ containing $x$ and $X_x$ such that
+\begin{equation}\label{eq:basis}
+                     d_{B_x}(X_x)\text{ is a basis of } V_{B_x}.
+\end{equation}
+Indeed, write $d_{\widehat{F}}(x)$ as a combination of $d_{\widehat{F}}(X_x)$. By the
+presentation \eqref{eq:der}, this relation already holds in $V_G$
+for some finitely generated $G$ containing $x$ and $X_x$.
+Apply \Lem{span} to $\ang{X_x}\le G$ and take $B_x$ to be the
+subgroup it provides.
+The resulting vectors span $V_{B_x}$ by the lemma, and they are
+independent because their images in $V_{\widehat{F}}$ are independent.
+
+The basis property \eqref{eq:basis} is preserved under joins.
+If a subgroup is generated by any collection of $B_x$ and
+any subset of $X$, the union of the corresponding $X_x$ and that
+subset gives a basis of its derivative space. Spanning follows from
+the product rule, independence from the map to $V_{\widehat{F}}$.
+
+\subsection*{One step of the filtration.}
+For $H\le \widehat{F}$ write $M_R(H)=R[\widehat{F}] I_R(H)\subseteq I_R(\widehat{F})$. Start at
+$H=\ang{X}$, adjoin the $B_x$ in a well-order of $\widehat{F}$, and take
+unions at limit ordinals. At a successor step $H\le H'=\ang{H,B_x}$
+we must prove
+\begin{equation}\label{eq:step}
+         \pd_{\Z[\widehat{F}]}\bigl(M_{\Z}(H')/M_{\Z}(H)\bigr)\le1 .
+\end{equation}
+Let $C_i$ range over subgroups generated by $X_x$, finitely many
+earlier $B_y$, and finitely many elements of $X$. Put
+$G_i=\ang{C_i,B_x}$. These pairs form a directed family with
+initial pair $(\ang{X_x},B_x)$. By the preceding paragraph,
+$V_{C_i}\to V_{G_i}$ is an isomorphism. Hence the modules
+\[
+ Y_{i,R}=\frac{M_R(G_i)}{M_R(C_i)}
+      \cong R[\widehat{F}]\otimes_{R[G_i]}T_R(G_i,C_i)
+\]
+have projective dimension at most one by \Prop{pair} and exact
+induction. Their direct limit is $M_R(H')/M_R(H)$. All transition
+maps are onto, since every $Y_{i,R}$ is generated by the images of
+$b-1$ for $b\in B_x$.
+
+Choose a finite free surjection $k[\widehat{F}]^n\onto Y_{0,k}$, using finite
+generation of $B_x$, and let $J_i$ be the kernels of its composites
+onto $Y_{i,k}$. These kernels are projective. By \Prop{pair} and
+induction,
+\[
+     D\otimes_{k[\widehat{F}]}Y_{i,k}=0=\Tor_1^{k[\widehat{F}]}(D,Y_{i,k}).
+\]
+Thus $D\otimes_{k[\widehat{F}]}J_i\to D^n$ is an isomorphism.
+By \Lem{stable} the kernels stabilize and every subsequent transition
+over $k$ is an isomorphism.
+
+Each $Y_{i,\Z}$ is free abelian by the permutation module description
+and induction. Each surjection therefore splits over $\Z$, and
+reduction modulo two takes its kernel to the kernel of the transition
+over $k$. A free abelian group with zero reduction modulo two is
+zero. Thus the integral system also stabilizes. Its limit is already
+one of the $Y_{i,\Z}$, proving \eqref{eq:step}.
+
+\subsection*{Assembling the resolution.}
+Initially $M_k(\ang X)$ is free on $x-1$, $x\in X$, since a relation
+would give a relation in $V_{\widehat{F}}$ and $k[\widehat{F}]\into D$. The same holds over
+$\Z$ by dividing any nonzero relation by the largest common power of
+two and reducing. The filtration is continuous and exhausts
+$I_{\Z}(\widehat{F})$, since $x\in B_x$ for all $x\in \widehat{F}$.
+
+By \eqref{eq:step} the horseshoe lemma extends a length-one projective
+resolution at each successor step by a direct sum in each degree.
+At limits take unions. Exactness is preserved and the terms remain
+projective, being direct sums of the successive complements.
+Splicing with the augmentation sequence gives $\cd_{\Z}\widehat{F}\le2$.
+
+Restriction to $B\le \widehat{F}$ preserves projectives and gives the asserted
+vanishing in degrees at least three. Moreover $H_2(B)$ embeds in
+the coinvariants of the top projective, a direct summand of a free
+abelian group. Thus $H_2(B)$ is free abelian. The same argument
+shows that $H_2(B;M)$ is torsion-free if $M$ is torsion-free over $\Z$.
+
+\section{Second homology and Orr's space}\label{sec:homology}
+
+\begin{proof}[Completion of the proof of \Thm{global}]
+Let $r\ge2$. The bar complex gives
+$\rank H_2(\widehat{F})\le |\widehat{F}|\le r^{\aleph_0}$. We first find a quotient of
+$H_2(\widehat{F}_2)$ that both gives the finite-rank lower bound and
+detects independent classes in arbitrary rank.
+
+\step{A quotient in rank two}
+Write $F_2=F(a,b)$. Map it onto the Klein bottle group
+$C=\Z\rtimes\ang b$ by sending $a$ to $1$ in the additive factor,
+where $b$ acts by negation. Then $H_2(C)=0$ and
+$\gamma_i C=2^{i-1}\Z$ for $i\ge2$. Hence
+$\widehat C=\ZZ\rtimes\ang b$, where $\ZZ$ denotes the additive
+group of $2$-adic integers.
+
+For a free presentation of a finitely presented group with zero
+second homology, the induced map on second homology of the
+completions is onto \cite[Proposition~2.2]{FM}. Thus we have
+\begin{equation}\label{eq:klein}
+        H_2(\widehat{F}_2)\ \onto\ H_2(\widehat C)
+                  \ \cong\ \bigwedge\nolimits_{\Z}^2 \ZZ .
+\end{equation}
+For the isomorphism use the homology sequence of the extension by
+$\Z$. Negation acts trivially on the exterior square and has no
+nonzero fixed vector in $\ZZ$. After tensoring with $\Q$ the right
+side becomes $\bigwedge^2_{\Q}\Q_2$, of dimension $2^{\aleph_0}$ since
+$\Q_2$ has that cardinality and $\Q$ is countable.
+Retraction onto two generators proves the result for finite $r$.
+
+\step{Independent classes in infinite rank}
+Fix $\alpha\in H_2(\widehat{F}_2)$ with nonzero rational image $v$
+in \eqref{eq:klein}. For infinite $r$ index a basis of $F$ by $b$
+and letters $y_w$ for all nonempty finite words $w$ on an alphabet
+of cardinality $r$. For each infinite word $s$ let $s|n$ be its
+prefix of length $n$. Define $f_s:\widehat{F}_2\to \widehat{F}$ by
+\[
+       b\longmapsto b,\qquad
+       a\longmapsto\prod_{n\ge1}[y_{s|n},{}_{n}b],
+\]
+where $[z,{}_{n}b]$ means $n$ successive commutators with $b$
+and $[z,b]=z^{-1}b^{-1}zb$. The $n$th term lies in $\widehat{F}_{\ge n+1}$,
+so the product and the map are defined on each nilpotent quotient.
+
+In any finite collection of distinct infinite words choose one, $s$, and a
+prefix $w=s|n$ shared by none of the others. Map $\widehat{F}\to\widehat C$
+by keeping $b$, sending $y_w$ to $1\in\ZZ$ and killing the remaining
+letters. All other composites factor through $\ang b$. The chosen
+composite is the map of \eqref{eq:klein} followed on groups by
+multiplication by $(-2)^n$ on $\ZZ$, fixing $b$. Indeed,
+$[z,b]=-2z$ there. It sends $\alpha$ to $4^n v\ne0$ rationally.
+This separates the classes $(f_s)_*\alpha$ and proves independence.
+
+There are $r^{\aleph_0}$ such words. Freeness was proved in
+\Sec{sec:global}, so this completes the computation of $H_2(\widehat{F})$.
+Finally $H_2(\widehat{F})\ne0$ gives $2\le\hd_{\Z}\widehat{F}\le\cd_{\Z}\widehat{F}\le2$.
+\end{proof}
+
+\subsection*{Finite rank.}
+Assume $2\le r<\infty$ for the rest of this section. We need the
+equalities $\widehat{F}_{\ge i}=\gamma_i\widehat{F}$ and the fact that the free generators
+$x_1,\ldots,x_r$ normally generate $\widehat{F}$. Both follow from
+\begin{equation}\label{eq:width}
+          \widehat{F}_{\ge i}=\left\{\prod_{j=1}^r[y_j,x_j]\ \middle|\
+                       y_j\in \widehat{F}_{\ge i-1}\right\},\quad i\ge2.
+\end{equation}
+To obtain a given element start with $y_j=1$. Correct an error in
+degree $n\ge i$ by multiplying the $y_j$ by elements of $\widehat{F}_{\ge n-1}$.
+In degree $n$ the correction is $\sum_j[Y_j,x_j]$, with $Y_j$
+the initial forms of the multipliers. Such brackets span degree $n$
+in the free Lie ring. The corrections converge, proving
+\eqref{eq:width}. Induction gives $\widehat{F}_{\ge i}=\gamma_i\widehat{F}$. Taking $i=2$
+gives normal generation since $\widehat{F}/\widehat{F}_{\ge 2}=\Z^r$.
+
+\begin{proof}[Proof of \Cor{orr}]
+Normal generation makes the mapping cone $K_\omega$ simply connected.
+The map $BF\to B\widehat{F}$ is an isomorphism on $H_1$, so \Thm{global} and the cofiber
+sequence give
+\[
+ \widetilde H_j(K_\omega)=
+ \begin{cases} H_2(\widehat{F})\cong\Z^{(2^{\aleph_0})} & j=2,\\ 0 & j\ne2.\end{cases}
+\]
+Represent a basis by spheres using Hurewicz. The resulting map
+$\bigvee_{2^{\aleph_0}} S^2\to K_\omega$ is a homology equivalence between
+simply connected CW complexes, hence a homotopy equivalence.
+\end{proof}
+
+Whitehead's exact sequence \cite[\S2.1]{FM} gives
+\[
+ \pi_3(K_\omega)\cong\Gamma\bigl(H_2(\widehat{F})\bigr)\cong
+ \bigl(H_2(\widehat{F})\otimes_{\Z}H_2(\widehat{F})\bigr)^{\mathfrak S_2}.
+\]
+Here $\Gamma$ is Whitehead's quadratic functor. Since $H_2(\widehat{F})$
+is free abelian, the map induced by $a\mapsto a\otimes a$ sends a
+basis of $\Gamma(H_2(\widehat{F}))$ to the diagonal tensors and symmetric
+pairs. Moreover,
+\[
+ \dim_{\Q}\bigl(\pi_j(K_\omega)\otimes\Q\bigr)=2^{\aleph_0},\qquad j\ge2 .
+\]
+For the lower bound, take disjoint blocks of $j-1$ spheres and one basic
+Whitehead product on each block. These have infinite order by
+Hilton--Milnor, and retractions separate them. Every homotopy class
+comes from a finite subwedge, giving the upper bound. For $r\le1$
+the cofiber is contractible.
+
+For a trivial module $M$, the universal coefficient theorem gives
+$H_2(\widehat{F};M)\cong H_2(\widehat{F})\otimes_{\Z}M$ and
+$H^2(\widehat{F};\Z)\cong\prod_{2^{\aleph_0}}\Z$.
+There is even a proper subgroup of $H_2(\widehat{F})$ whose basis reduces
+to a basis of $H_2(\widehat{F})/nH_2(\widehat{F})$ for every $n\ge2$.
+Take the kernel of any surjection $H_2(\widehat{F})\onto\Q^{(2^{\aleph_0})}$.
+It is free abelian, and its inclusion induces an isomorphism modulo
+$n$ because the quotient is uniquely divisible.
+
+\begin{prop}\label{pr:covers}
+Let $B$ be a normal subgroup of $\widehat{F}$ of $p$-power index.
+For $R=\Z/p^e\Z$ with $e\ge1$, the conjugation action gives
+\[
+             H_2(B;R)\cong R[\widehat{F}/B]^{(2^{\aleph_0})} .
+\]
+Inclusion identifies the coinvariants with $H_2(\widehat{F};R)$ and transfer
+identifies $H_2(\widehat{F};R)$ with the invariants.
+\end{prop}
+\begin{proof}
+Put $\Pi=\widehat{F}/B$. The ideal $J=(p,I_R(\Pi))$ of $R[\Pi]$ is nilpotent. Modulo $p$
+this follows by induction on $|\Pi|$, factoring out a central element
+$z$ of order $p$ and using $(z-1)^p=0$. Thus a power of $J$ lies in
+$pR[\Pi]$.
+
+We claim that $R[\Pi]\otimes_{\Z[\widehat{F}]} I_{\Z}(\widehat{F})$ is free over
+$R[\Pi]$ on the differences $x_j-1$. Maps into a left $R[\Pi]$-module
+$M$ correspond to derivations
+$\widehat{F}\to M$, equivalently to lifts of $\widehat{F}\to\Pi$ to $M\rtimes\Pi$.
+The latter group is nilpotent since $\Pi$ is nilpotent and iterated
+commutators with $M$ lie in $J^iM$ after $i$ steps. By
+\eqref{eq:width}, maps to a nilpotent group are determined by the
+$x_j$, and every choice of images extends from $F$. Thus the
+derivation values are arbitrary and determine the map uniquely.
+
+Tensor a length-one projective resolution of $I_{\Z}(\widehat{F})$ with
+$R[\Pi]$ on the left. The resulting map has free cokernel, so its image
+is projective and its kernel $H_2(\widehat{F};R[\Pi])$ is projective as well.
+Both splittings persist after reduction modulo $J$. The reduced
+kernel is $H_2(\widehat{F};\Fp_p)$ of dimension $2^{\aleph_0}$. Lifting
+a basis gives a surjection $R[\Pi]^{(2^{\aleph_0})}\onto H_2(\widehat{F};R[\Pi])$
+by nilpotence of $J$. It splits and its kernel vanishes modulo $J$,
+hence vanishes.
+
+Shapiro's lemma identifies $H_2(\widehat{F};R[\Pi])$ with $H_2(B;R)$, with
+left multiplication on $R[\Pi]$ corresponding to conjugation. Inclusion and
+transfer correspond to augmentation and the norm
+$1\mapsto\sum_{g\in\Pi}g$, respectively. The assertions follow on
+each copy of the regular module.
+\end{proof}
+
+\section{The nilpotent residual and localization}\label{sec:residual}
+\begin{proof}[Proof of \Thm{residual}]
+Since $\nil G\le\gamma_iG$ for every finite $i$, the residually
+nilpotent group $G/\nil G$ has the same lower central quotients
+as $G$. It is therefore parafree of rank $m$. By \Cor{parafree},
+it has a finite classifying space and $H_j(G/\nil G)=0$ for $j\ge2$.
+The five-term sequence contains
+\[
+ 0=H_2(G/\nil G)\longrightarrow\frac{\nil G}{[G,\nil G]}
+ \longrightarrow H_1(G)\xrightarrow{\ \cong\ } H_1(G/\nil G).
+\]
+Thus $\gamma_{\omega+1}G=[G,\nil G]=\nil G$.
+Since $G/\nil G$ is finitely presented, finitely many relators on
+the images of a finite generating set of $G$ normally generate
+$\nil G$ in $G$.
+For $m\ge2$ all finite inclusions are strict, as they are for $F_m$.
+For $m=1$ and $m=0$ the series stabilizes at $\gamma_2G$ and
+$\gamma_1G$, respectively.
+
+Call a map \emph{2-connected} if it induces an isomorphism on $H_1$
+and a surjection on $H_2$. The quotient map $G\onto G/\nil G$ is
+2-connected, has finitely generated source and finitely presented target, and
+therefore induces isomorphisms on both closures
+\cite[Proposition~5]{Le}, \cite[Proposition~4.7]{Sa}.
+The closure maps of $G/\nil G$ are themselves 2-connected
+\cite[Proposition~4]{Le}, \cite[Proposition~4.6]{Sa}.
+They are injective by Stallings' theorem \cite{St} and residual
+nilpotence. Naturality gives the asserted kernels for $G$.
+\end{proof}
+
+In Levine's terminology $\nil G$ is the largest invisible subgroup.
+Indeed, it is finitely normally generated and equals $[G,\nil G]$,
+and any normal subgroup $L$ with $L=[G,L]$ lies in every $\gamma_iG$.
+
+\begin{proof}[Proof of \Cor{loc}]
+The same observation works for both closures. At a finite stage with
+fundamental group $G_i$ and a 2-connected map $F_m\to G_i$,
+Stallings' theorem gives
+\begin{equation}\label{eq:stages}
+  \ker(G_i\to\widehat{F}_m)=\nil G_i,\qquad G_i/\nil G_i\into\widehat{F}_m .
+\end{equation}
+We show in each case that the passage to the limit kills this kernel.
+
+\step{Acyclic closure}
+By \cite[Propositions~4.4--4.8]{Sa}, $F_m^{\acy}$ is a sequential
+colimit of finitely presented groups $G_i$ with $F_m\to G_i$
+2-connected. The structure map $G_i\to F_m^{\acy}$ factors through
+$G_i^{\acy}$ by the universal property, hence kills $\nil G_i$
+by \Thm{residual}. The compatible maps to $\widehat{F}_m$ therefore
+identify $F_m^{\acy}$ with the directed union of the subgroups
+$G_i/\nil G_i$. Homology commutes with this union, so the assertion
+follows from \Thm{residual}.
+
+\step{Vogel localization}
+Let $V=BF_m$ be the bouquet of $m$ circles. Le Dimet
+\cite[Ch.~0, Theorem~1.6 and Proposition~1.8]{LD} writes
+$E(V)=\bigcup_i X_i$ with $V\subseteq X_i$ finite CW complexes
+and $X_i/V$ contractible. Put $G_i=\pi_1X_i$.
+The homology equivalence $V\to X_i$ and Hopf's exact sequence give
+a 2-connected map $F_m\to G_i$. Thus \eqref{eq:stages} applies.
+
+Choose a finite classifying space for $G_i/\nil G_i$ by \Thm{residual}.
+The map $X_i\to B(G_i/\nil G_i)$ is onto on fundamental groups and
+is a homology equivalence, since both spaces have the homology of $V$.
+Its mapping cone is simply connected and acyclic, hence contractible.
+Apply locality to its finite mapping cylinder. We obtain a
+factorization up to homotopy
+\[
+              X_i\longrightarrow B(G_i/\nil G_i)\longrightarrow E(V)
+\]
+of the inclusion. In particular $\nil G_i$ dies in $\pi_1E(V)$
+and each map from a sphere of dimension at least two into $X_i$
+becomes nullhomotopic in $E(V)$. Every sphere in $E(V)$ lies in a
+finite stage. It follows that $E(V)$ is aspherical and, by
+\eqref{eq:stages}, that $\pi_1E(V)$ embeds in $\widehat{F}_m$.
+Finally $\pi_1E(V)=F_m^{\ac}$ by \cite[p.~574]{Le}, and $V\to E(V)$
+is a homology equivalence.
+\end{proof}
+
+\section{Baumslag's problem: generalized parafree conjecture}\label{sec:genus}
+
+In \cite[\S12, Problem~1, pp.~10--11]{Ba}, Baumslag considers two
+finitely generated residually torsion-free nilpotent groups $G$ and
+$H$ of the same nilpotent genus and asks
+\begin{quote}
+\itshape
+\textquotedblleft If the second integral homology group of $G$ is
+trivial, is the same true of $H$?\textquotedblright
+\end{quote}
+Suppose $H_2(G)=0$. If $H_1(G)$ is free abelian, lifting a basis
+and applying Stallings' theorem shows that $G$ is parafree.
+Then $H$ is parafree as well, and \Cor{parafree} applies.
+To deal with torsion in $H_1(G)$, we pass to the finite $p$-group
+quotients for a single prime $p$.
+
+\subsection*{A single prime.}
+Write $\widehat X_p$ for the pro-$p$ completion of a group $X$.
+Recall that $X$ is residually $p$ if the map $X\to\widehat X_p$
+is injective.
+
+\begin{prop}\label{pr:oneprime}
+Let $X$ be finitely generated and residually $p$. If $\widehat X_p$
+is free pro-$p$, then $H_j(X)=0$ for every $j\ge2$.
+\end{prop}
+\begin{proof}
+Assume $X\ne1$ and regard $X$ as a subgroup of $\widehat X_p$.
+Every abelian subgroup of $X$ is cyclic by
+\cite[Theorem~4.1(i)]{Mo}. Thus the sum in \Thm{pro}(ii) is empty, giving
+\[
+               H_j(X;M)=0,\quad j\ge3
+\]
+for every right $\Z[X]$-module $M$.
+
+For degree two, apply the construction of \Sec{sec:pro} to
+$X\le\widehat X_p$. By \Lem{char} we obtain a normal subgroup
+$U=K\rtimes\ang t$ of $p$-power index in $X$, with $\ang t\cong\Z$.
+On the first tree in the proof of \Lem{trees} the edge stabilizers
+of $K$ are trivial and the vertex stabilizers are abelian, hence
+cyclic. Thus $K$ is free by Bass--Serre theory. Since
+$H_3(X;\Fp_p)=0$, \Lem{cyclic} gives $H_2(X)=0$.
+\end{proof}
+
+\Needspace{3.5\baselineskip}
+\pdfbookmark[2]{Proof of Theorem \getrefnumber{th:genus}}{genusproof}
+\begin{proof}[Proof of \Thm{genus}]
+Suppose $H_2(G)=0$. Choose a prime $p$ such that $H_1(G)$ has no
+$p$-torsion. This is possible since $G$ is finitely generated.
+Put $k=\Fp_p$. By universal coefficients $H_2(G;k)=0$.
+
+We use Stallings' argument \cite{St} for the lower $p$-central series
+\[
+       \lambda_1X=X,\qquad
+       \lambda_{n+1}X=[X,\lambda_nX](\lambda_nX)^p .
+\]
+For finitely generated $X$ the quotients $X/\lambda_nX$ are finite
+$p$-groups. Indeed, if $\lambda_nX$ has finite index, it is finitely
+generated and $\lambda_nX/\lambda_{n+1}X$ is elementary abelian.
+Every finite $p$-group has a central series with factors of order
+$p$, so every map to such a group factors through some $X/\lambda_nX$.
+
+For $n\ge2$ the five-term sequence gives
+\begin{equation}\label{eq:pcentral}
+ H_2(X;k)\longrightarrow H_2(X/\lambda_nX;k)
+   \xrightarrow{\ \delta_{X,n}\ }\lambda_nX/\lambda_{n+1}X
+   \longrightarrow 0 ,
+\end{equation}
+since $X\to X/\lambda_nX$ induces an isomorphism on $H_1(-;k)$.
+Thus $\delta_{G,n}$ is an isomorphism. So is $\delta_{H,n}$.
+Indeed, since $\gamma_{n+1}X\le\lambda_{n+1}X$, any isomorphism
+$G/\gamma_{n+1}G\cong H/\gamma_{n+1}H$ identifies the two quotients
+modulo $\lambda_n$ and the two layers $\lambda_n/\lambda_{n+1}$.
+Hence the source and target of the surjection $\delta_{H,n}$ have
+the same finite dimension. No compatibility in $n$ is needed.
+
+Put $r=\dim_k H_1(G;k)=\dim_k H_1(H;k)$. For $X=G,H$ lift a basis
+of $H_1(X;k)$ to obtain a map $F_r\to X$. We claim that it induces
+an isomorphism modulo every $\lambda_n$. This holds for $n=2$ by
+construction. For the induction step, naturality of \eqref{eq:pcentral}
+gives the commutative diagram
+\[
+ \begin{array}{ccc}
+ H_2(F_r/\lambda_nF_r;k)&\xrightarrow{\ \delta_{F_r,n}\ }&
+                    \lambda_nF_r/\lambda_{n+1}F_r\\
+ \big\downarrow &&\big\downarrow\\
+ H_2(X/\lambda_nX;k)&\xrightarrow{\ \delta_{X,n}\ }&
+                    \lambda_nX/\lambda_{n+1}X .
+ \end{array}
+\]
+Both horizontal maps are isomorphisms, the top one because
+$H_2(F_r;k)=0$. The left arrow is an isomorphism by induction,
+hence so is the right one. This proves the claim for $n+1$ and,
+on taking inverse limits, shows that $\widehat X_p$ is free pro-$p$.
+
+Finally $H$ is residually $p$, since its finitely generated
+torsion-free nilpotent quotients separate points and are residually
+$p$ \cite[proof of Proposition~2.1]{JM}. Now \Prop{oneprime} gives
+$H_2(H)=0$. The converse follows by symmetry.
+\end{proof}
+
+\Needspace{3.5\baselineskip}
+\pdfbookmark[2]{A fibre product over the binary icosahedral group}{icoexample}
+\begin{remark}\label{rem:ico}
+Residual nilpotence alone does not suffice, even for finitely
+presented groups. Let $A$ be the binary icosahedral group of order
+$120$ and put $X_q=C_q*C_q$, where $C_q=\Z/q\Z$ and $q=3,5$.
+We construct epimorphisms $\alpha_q:X_q\onto A$ for which the inclusion
+\[
+ G=X_3\times_A X_5
+   =\{(x,y)\in X_3\times X_5\mid\alpha_3(x)=\alpha_5(y)\}
+   \into H=X_3\times X_5
+\]
+induces isomorphisms $G/\gamma_iG\cong H/\gamma_iH$ for all $i$,
+yet $H_2(G)\cong\Z^{23}$ and $H_2(H)=0$.
+
+\step{The common quotient}
+Under the double covering $S^3\to\mathrm{SO}(3)$ by the unit
+quaternions, $A$ is the inverse image of the rotation group
+$A_5$ of the icosahedron. No proper subgroup of $A$ maps onto
+$A_5$. Such a subgroup would be isomorphic to $A_5$, whereas
+the only involution in $S^3$ is $-1$, which maps to the identity.
+Since $A_5$ is perfect, $[A,A]$ maps onto $A_5$. Thus $H_1(A)=0$.
+Moreover $A$ acts freely by left multiplication on $S^3$.
+The closed orientable $3$-manifold $V=A\backslash S^3$ has
+$\pi_1V=A$, so $H_2(V)\cong H^1(V)=0$ by Poincar\'e duality.
+The Hopf epimorphism $H_2(V)\onto H_2(A)$ gives $H_2(A)=0$.
+
+To find the two generating pairs in $A_5$, observe that
+\[
+ (1\,2\,3)(3\,4\,5)=(1\,2\,3\,4\,5),\qquad
+ (1\,2\,3\,4\,5)(1\,2\,5\,4\,3)=(1\,3\,2).
+\]
+Indeed, each pair generates a subgroup of order divisible by $15$.
+There is no subgroup of order $15$ or $30$, by Sylow's theorems
+and simplicity of $A_5$. Exactly one of the two lifts $u,-u$ of
+an element of odd order $q$ has order $q$, since $u^q=\pm1$.
+These lifts generate $A$ and define $\alpha_q$.
+
+\step{Residual nilpotence}
+Both free factors of $X_q$ are finite $q$-groups, so $X_q$ is
+residually nilpotent by Mal'tsev's theorem \cite[Theorem~3]{Ma}.
+This property passes to $H=X_3\times X_5$ and to $G\le H$.
+As the inverse image of the diagonal in $A\times A$,
+$G$ has index $120$ in $H$. Thus both groups are finitely presented.
+
+\step{The map on $H_1$}
+Put $N_q=\ker\alpha_q$ and $N=N_3\times N_5$. Then $G/N\cong A$
+and $H/N=A\times A$. By K\"unneth, both quotients have trivial
+$H_1$ and $H_2$. For $E=G,H$ the five-term sequence gives
+\[
+  0=H_2(E/N)\longrightarrow N/[E,N]
+  \xrightarrow{\ \cong\ }H_1(E)\longrightarrow H_1(E/N)=0 .
+\]
+By naturality, the map on $H_1$ induced by inclusion corresponds to
+$N/[G,N]\to N/[H,N]$. We claim that
+\[
+             [G,N]=[X_3,N_3]\times[X_5,N_5]=[H,N].
+\]
+Both projections of $G$ are onto. Given $x\in X_3$, choose $y\in X_5$
+with $(x,y)\in G$. For every $u\in N_3$ we have
+$[(x,y),(u,1)]=([x,u],1)$. Thus $[G,N]$ contains
+$[X_3,N_3]\times1$ and, by symmetry, $1\times[X_5,N_5]$.
+The reverse inclusion is immediate. Hence
+the inclusion induces an isomorphism $H_1(G)\to H_1(H)$.
+
+\step{The map on $H_2$}
+The free product formula gives $H_1(X_q)=C_q^2$ and $H_2(X_q)=0$
+since $H_2(C_q)=0$. By K\"unneth,
+\[
+ H_2(H)\cong H_2(X_3)\oplus H_2(X_5)\oplus
+             (C_3^2\otimes_{\Z} C_5^2)=0 .
+\]
+Indeed, the tensor product is killed by both $3$ and $5$.
+Thus $H_2(G)\to H_2(H)$ is surjective.
+By Stallings' theorem \cite[Theorem~3.4]{St}, the inclusion induces
+isomorphisms on all lower central quotients.
+
+\step{The second homology of $G$}
+Let $T_q$ be the Bass--Serre tree of $X_q$. The action of $G$ on
+$T_3\times T_5$ is free. Indeed, the vertex
+stabilizers in the two trees map injectively to $A$ and their images
+have coprime orders. Thus $Z=G\backslash(T_3\times T_5)$ is a finite
+two-dimensional $K(G,1)$. Let $Y_q=N_q\backslash T_q$. Since
+$G/N\cong A$, the product $Y_3\times Y_5$ covers $Z$
+with degree $120$. The graph $Y_q$ has $120$ edges and two sets of
+$120/q$ vertices, one for each factor of $X_q$. Hence
+\[
+       \chi(Z)=\frac{\chi(Y_3)\chi(Y_5)}{120}
+              =\frac{(80-120)(48-120)}{120}=24 .
+\]
+Since $H_1(G)$ is finite and $H_2(Z)$ is a subgroup of the free
+abelian group of cellular $2$-chains, $H_2(G)\cong\Z^{23}$.
+
+The group $G$ itself is torsion-free, since a finite subgroup would
+fix a vertex in each tree. Yet both groups have finite abelianization,
+so neither has a nontrivial torsion-free nilpotent quotient. Indeed,
+every such finitely generated quotient would map onto $\Z$.
+\end{remark}
+
+\section{Discrete homology of free \texorpdfstring{pro-$p$}{pro-p} groups}\label{sec:pro}
+
+We prove \Thm{pro}(ii) first. Working with centralizers in $\Fpro$
+will let us use one permutation module for all $G\le\Fpro$.
+We may assume $\Fpro\ne1$.
+
+\subsection*{Centralizers.}
+Put $\Cset=\{C_{\Fpro}(x)\mid 1\ne x\in\Fpro\}$, with the conjugation
+action. Each $C\in\Cset$ is isomorphic to $\Zp$. Indeed, $x$ and any
+two elements centralizing it generate topologically a free pro-$p$
+group with nontrivial centre, hence a procyclic group. Thus
+$C_{\Fpro}(x)$ is abelian, and as a nontrivial closed subgroup it is
+free pro-$p$ of rank one. Moreover $N_{\Fpro}(C)=C$. If $g$ normalizes
+$C$, the closed group generated by $g$ and $C$ is procyclic-by-procyclic,
+hence solvable. It is therefore procyclic, since a nonabelian free
+pro-$p$ group contains an abstract free group of rank two.
+
+If $1\ne a\in C$, then $C=C_{\Fpro}(a)$ since both are maximal
+abelian. Thus distinct members of $\Cset$ intersect trivially.
+For $G\le\Fpro$ the stabilizer of $C$ is $G\cap C$. The map
+\begin{equation}\label{eq:ambient}
+               C\longmapsto G\cap C
+\end{equation}
+gives a $G$-equivariant bijection from the centralizers in $\Cset$
+with noncyclic intersection with $G$ to the noncyclic maximal
+abelian subgroups of $G$. Indeed $G\cap C=C_G(a)$ for any
+$1\ne a\in G\cap C$.
+
+\subsection*{The tree.}
+Let $1\ne G\le\Fpro$ be finitely generated. Its closure is free
+pro-$p$ of finite rank. Take $k=\Fp_p$ and use the division ring
+$D_G$ of \cite[\S2.7]{JM}. The proof of \eqref{eq:sep} uses only maximal
+abelianness of the centralizers. Use the first tree in the proof of
+\Lem{trees}, keeping all coordinates. By \Lem{char} we obtain
+$U=K\rtimes\ang t$ normal of $p$-power index in $G$
+and a $K$-tree with trivial edge stabilizers, abelian vertex
+stabilizers and vertex action
+\[
+                   u\cdot y=\tau b(u)+uy,\quad u\in K
+\]
+on $Y$ as in \eqref{eq:cut}.
+
+\begin{lemma}\label{le:fixed}
+For every noncyclic maximal abelian subgroup $A$ of $G$, the group
+$A\cap K$ is nontrivial and fixes a unique vertex $y_A$. The map $A\mapsto y_A$ is a
+$K$-equivariant injection, and the other vertex stabilizers are cyclic
+or trivial.
+\end{lemma}
+\begin{proof}
+Since $A$ is torsion-free abelian and noncyclic, its finite-index
+subgroup $A\cap U$ is noncyclic. Thus $\psi$ has nontrivial kernel
+$A\cap K$ on this subgroup. A nontrivial subgroup fixes at most one vertex.
+
+If $A\cap U\le K$, then $A\cap K$ is noncyclic. A hyperbolic element
+would force the whole group $A\cap K$ to act by translations on
+its axis, embedding it in $\Z$ since the edge stabilizers are
+trivial. Hence a nonidentity element fixes a vertex, which is fixed
+by all of $A\cap K$ by commutativity and uniqueness.
+
+Otherwise choose $v\in A\cap U$ with $\psi(v)\ne0$. For every
+$1\ne u\in A\cap K$, the identity $b(uv)=b(vu)$ gives
+\begin{equation}\label{eq:fixed}
+             z=(v-1)^{-1}b(v)=(u-1)^{-1}b(u).
+\end{equation}
+The first expression gives $\tau z\in Y$. Indeed, in $(v-1)z=b(v)$
+the two terms of $v-1$ have distinct degrees and are units in $k[U]$.
+Solving for the coefficients of $z$ from either end therefore uses
+only coefficients in $k[K]$. The second expression gives
+$\tau b(u)=(u-1)\tau z$ by $D_K$-linearity. Thus $-\tau z$ is fixed by $A\cap K$.
+
+Uniqueness gives $y_{sAs^{-1}}=s\cdot y_A$ for $s\in K$.
+If $y_A=y_{A'}$, the nontrivial groups $A\cap K$ and $A'\cap K$
+commute in an abelian stabilizer. Nonidentity commuting elements
+have the same centralizer, so $A=A'$. Finally any
+noncyclic vertex stabilizer lies in a maximal abelian subgroup
+$A$ of $G$, hence in $A\cap K$. Its vertex must be $y_A$.
+\end{proof}
+
+\subsection*{The relative augmentation module.}
+For a nonempty $G$-set $X$ write $\Delta_X=\ker(\Z[X]\to\Z)$.
+We use the $\Fpro$-set
+\[
+                        X=\Cset\sqcup\Fpro
+\]
+with left translation on the second summand. The free orbit keeps
+the sets below nonempty even if $G$ has only cyclic centralizers.
+
+\begin{prop}\label{pr:prodim}
+For every finitely generated $G\le\Fpro$ we have
+$\pd_{\Z[G]}\Delta_X\le1$.
+\end{prop}
+\begin{proof}
+We may assume $G\ne1$. Let $X_0$ consist of the free orbit $\Fpro$
+and those $C\in\Cset$ for which $G\cap C$ is noncyclic.
+By \eqref{eq:ambient} and \Lem{fixed}, $X_0$ embeds $K$-equivariantly
+in $Y\sqcup\Fpro$ with cyclic or trivial stabilizers on the complement.
+Thus $\Delta_{X_0}$ is projective over $\Z[K]$ by \eqref{eq:tree},
+and $\pd_{\Z[G]}\Delta_{X_0}\le1$ by \Lem{descent}.
+Finally,
+\[
+             \Delta_X/\Delta_{X_0}\cong\Z[X\setminus X_0].
+\]
+All stabilizers on the right are cyclic or trivial in $G$, so the
+quotient also has projective dimension at most one.
+\end{proof}
+
+\Needspace{3.5\baselineskip}
+\pdfbookmark[2]{The homology decomposition}{prodecproof}
+\begin{proof}[Proof of \Thm{pro}(ii)]
+Let $G\le\Fpro$ be arbitrary. Since $\Delta_X$ is free abelian,
+the two-sided bar complex with terms
+$M\otimes_{\Z}\Z[G^q]\otimes_{\Z}\Delta_X$ computes
+$\Tor_*^{\Z[G]}(M,\Delta_X)$. Each chain involves only finitely many
+elements of $G$. Keeping $X$ fixed and letting $H$ run over the
+finitely generated subgroups of $G$, we obtain by \Prop{prodim}
+\[
+ \Tor_q^{\Z[G]}(M,\Delta_X)
+   \cong\varinjlim_H\Tor_q^{\Z[H]}(M,\Delta_X)
+   =0,\quad q\ge2.
+\]
+The sequence $0\to\Delta_X\to\Z[X]\to\Z\to0$ therefore gives an
+isomorphism
+\[
+        \Tor_n^{\Z[G]}(M,\Z[X])\longrightarrow H_n(G;M),\quad n\ge3
+\]
+and an injection for $n=2$. By Shapiro's lemma the summand for an
+orbit with stabilizer $A$ is $H_n(A;M|_A)$, and the map is induced
+by inclusion. Trivial and cyclic stabilizers contribute zero for
+$n\ge2$. By \eqref{eq:ambient} the remaining orbits correspond to
+the conjugacy classes of noncyclic maximal abelian subgroups of $G$.
+\end{proof}
+
+\subsection*{The homology of a centralizer.}
+For a torsion-free abelian group $C$ and a trivial coefficient group
+$L$ we have
+\begin{equation}\label{eq:exterior}
+ H_n(C;\Z)\cong\bigwedge\nolimits_{\Z}^{n}C,\qquad
+ H_n(C;L)\cong\big(\bigwedge\nolimits_{\Z}^{n}C\big)\otimes_{\Z}L .
+\end{equation}
+Indeed $C$ is the directed union of its finitely generated free
+abelian subgroups. Homology and exterior powers commute with this
+union. The integral homology is torsion-free, so the second formula
+follows by universal coefficients.
+
+\Needspace{3.5\baselineskip}
+\pdfbookmark[2]{Vanishing with finite coefficients}{provanproof}
+\begin{proof}[Proof of \Thm{pro}(i)]
+By part (ii) it suffices to prove $H_n(\Zp;M)=0$ for $n\ge2$.
+For trivial coefficients of prime order, \eqref{eq:exterior}
+gives
+\[
+ H_n(\Zp;\Fp_\ell)\cong
+ \bigwedge\nolimits_{\Fp_\ell}^{n}(\Zp/\ell\Zp)=0,\quad n\ge2,
+\]
+since $\Zp/\ell\Zp$ has dimension one if $\ell=p$ and zero otherwise.
+The same vanishing holds for all finite trivial coefficients by
+a composition series.
+
+For a finite module $M$ with a right action of $\Zp$, let $e$ be
+the exponent of the image of the action. Then $e\Zp$ acts trivially,
+so the action factors through the finite cyclic $p$-group $\Zp/e\Zp$.
+
+On the $p$-primary summand every simple factor is a trivial copy
+of $\Fp_p$, since a finite $p$-group acting on a nonzero finite
+$\Fp_p$-space has a nonzero fixed vector. The long exact sequences
+of a composition series give the claim.
+
+On the summand of order prime to $p$, transfer to $e\Zp\cong\Zp$
+followed by inclusion is multiplication by the $p$-power $[\Zp:e\Zp]$.
+This is an automorphism on homology. In degrees at least two it
+factors through zero by the trivial coefficient case.
+\end{proof}
+
+\Needspace{3.5\baselineskip}
+\pdfbookmark[2]{Integral homology}{prointproof}
+\begin{proof}[Proof of \Cor{proint}]
+For every prime $\ell$, the coefficient sequence for multiplication
+by $\ell$ on $\Z$ gives
+\[
+ 0=H_3(\Fpro;\Fp_\ell)\longrightarrow H_2(\Fpro;\Z)
+                \xrightarrow{\ \ell\ } H_2(\Fpro;\Z).
+\]
+Thus $H_2(\Fpro;\Z)$ is torsion-free. The direct sum formula follows
+from \Thm{pro}(ii) and \eqref{eq:exterior}. Each summand is torsion-free
+and vanishes modulo every prime by the calculation for $\Zp$, so it is
+uniquely divisible.
+\end{proof}
+
+\section{Applications in topology}\label{sec:links}
+\makeatletter
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.6ex plus -.4ex minus -.2ex}{1.1ex plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+\makeatother
+
+Manifolds are compact and oriented, links ordered and oriented,
+and embeddings and concordances smooth unless specified otherwise.
+Write $I=[0,1]$ and $E_A=X\setminus\operatorname{int}\nu A$ for the
+exterior of $A\subset X$. In this section $[x,y]=xyx^{-1}y^{-1}$.
+
+\subsection{Milnor invariants and fusion}\label{top:milnor}
+For an $m$-component link $L=K_1\sqcup\cdots\sqcup K_m\subset S^3$,
+write $G_L=\pi_1E_L$. Choose based positive meridians $\mu_i$ and
+preferred longitudes $\lambda_i$. The invariant $\bar\mu_L(j_1\cdots j_r i)$
+is the coefficient of $X_{j_1}\cdots X_{j_r}$ in the Magnus expansion
+$\mu_k\mapsto1+X_k$ of a meridian word for $\lambda_i$ modulo
+$\gamma_{r+1}G_L$, reduced modulo the gcd of the lower coefficients
+obtained by deleting indices and
+cyclically permuting the remaining sequence \cite{Mi1,Mi2}.
+
+A \emph{boundary link} bounds disjoint Seifert surfaces in $S^3$. A fusion
+is an oriented band sum with a forest as incidence graph. Concordance
+is by disjoint properly embedded annuli in $S^3\times I$.
+
+\begin{proof}[Proof of \Thm{links}\textup{(i)}]
+By Milnor's description \cite[Theorem~9.4 and its proof]{CO},
+$\bar\mu_L=0$ precisely when all $\lambda_i\in\nil G_L$.
+In this case the meridians induce isomorphisms
+$F_m/\gamma_jF_m\cong G_L/\gamma_jG_L$ for all finite $j$.
+
+\step{Concordance}
+By \Thm{residual} the two maps $F_m\to G_L/\nil G_L\leftarrow G_L$
+are 2-connected, their images normally generate the target, and
+the target is finitely presented. Both maps induce isomorphisms
+on algebraic closures \cite[Proposition~5]{Le}. Thus the composite
+$G_L\onto G_L/\nil G_L\to F_m^{\ac}$ kills the longitudes, giving
+Levine's $\widehat{F}$-link condition (in his notation). The fundamental
+class of zero surgery maps to zero in $H_3(F_m^{\ac})$ through
+$H_3(G_L/\nil G_L)=0$. Levine's criterion \cite[Theorem~1, pp.~580--583]{Le}
+now gives the desired concordance.
+The converse follows from vanishing for homology boundary links and
+invariance of vanishing under passage to sublinks and concordance
+\cite[p.~2]{DHP}.
+
+By Cochran and Levine \cite{CL}, as formulated in \cite[\S0]{COR},
+such a sublink is concordant to a fusion of a boundary link. This
+answers the concordance part of \cite[Problem~1.96(B)]{Kir}.
+\Sec{top:surfaces} gives the converse for fusions.
+
+\step{Orr's invariant}
+The classifying map $E_L\to B(G_L/\nil G_L)$ restricts on each
+boundary torus up to based homotopy to projection onto the meridian,
+since $\lambda_i$ dies. Extend across each solid torus by coning the
+meridian, constantly along the longitude. The embedding
+$G_L/\nil G_L\into\widehat{F}_m$ gives Orr's map $S^3\to K_\omega$
+\cite[\S1]{FM}. It factors through the mapping cone of
+$BF_m\to B(G_L/\nil G_L)$, which is simply connected by normal
+generation and acyclic by \Thm{residual}. Hence $\theta_\omega=0$.
+
+\step{Decision procedure}
+From a diagram take a presentation on generators $x_i$ and words
+for the longitudes. Run two searches in parallel.
+\begin{enumerate}
+\item Enumerate homomorphisms to finite nilpotent groups detecting
+a longitude. If some $\lambda_i\notin\nil G_L$, such a map exists by
+residual finiteness of finitely generated nilpotent groups.
+\item Enumerate finite tuples of words $s_j$ together with proofs
+that every longitude lies in their normal closure and that each
+$s_j$ lies in the normal closure of the commutators $[x_i,s_k]$.
+Such proofs are products of conjugates of the indicated words,
+the relators and their inverses.
+\end{enumerate}
+The normal closure of the $[x_i,s_k]$ is the commutator of $G_L$
+with the normal closure of the $s_j$, since killing these commutators
+makes each $s_j$ central. Thus in the second search the normal closure
+of the $s_j$ equals its commutator with $G_L$ and lies in $\nil G_L$.
+Conversely, if $\bar\mu_L=0$, the finite normal generators of $\nil G_L$
+from \Thm{residual} give such a tuple. Exactly one search succeeds.
+\end{proof}
+
+In particular, there is a two-strand string link whose full set of
+Milnor invariants cannot be realized with both strands unknotted
+\cite[Question~1.2]{DHP}. Otherwise the construction in
+\cite[Theorem~1.3 and its proof]{DHP} would contradict \Thm{links}(i).
+\subsection{Bounding surfaces and relative concordance}\label{top:surfaces}
+Let $S=\coprod_i S_i\subset B^4$ be properly embedded with each $S_i$
+connected, oriented and bounded by $K_i$. A section of the normal
+circle bundle defines a linking class in $H^1(S_i)$ by linking
+push-offs with $S_i$. Changing the section by $S_i\to S^1$ adds
+the corresponding class. Thus the preferred section $s_i:S_i\to E_S$ of
+linking class zero is unique up to homotopy and restricts to
+$\lambda_i$. The condition of \Cor{surfaces} is
+\begin{equation}\label{eq:push}
+  (s_i)_*:\pi_1S_i\longrightarrow\pi_1E_S
+  \quad\text{is trivial for every }i .
+\end{equation}
+
+\begin{proof}[Proof of the characterization in \Cor{surfaces}]
+For $\bar\mu_L=0$ use the fusion and concordance of \Sec{top:milnor}.
+Push the disjoint Seifert surfaces into a collar of a smaller sphere
+in $B^4$, so inward parallels of interior loops contract in the
+central ball. Attach the bands and concordance annuli in the outer
+collar. Since the band graph is a forest, the old loops transported
+along the bands generate each new surface group by van Kampen.
+Their push-offs still contract, hence have the preferred framing.
+
+Conversely, suppose \eqref{eq:push} holds and put $J=\pi_1E_S$.
+By the Thom isomorphism $H_1(E_S)=\Z^m$ on meridians and $H_2(E_S)$
+is generated by rim tori over surface loops.
+Each torus maps to $BJ$ through its meridian up to homotopy by
+\eqref{eq:push}. Thus $H_2(J)=0$ by Hopf's sequence.
+In $F_m\to G_L\to J$ the first map is onto on all lower central
+quotients by generation on abelianization, and the composite induces
+isomorphisms on these quotients by Stallings' theorem. Hence the
+second map does too. The longitudes die in $J$, so $\bar\mu_L=0$.
+\end{proof}
+
+For slice disks, both $F_m\to J$ and $G_L\to J$ are 2-connected.
+Thus $G_L/\nil G_L\into J/\nil J$ and both lower central series
+stabilize by $\omega$ (\Thm{residual}).
+
+Compare Figures~\ref{fig:parallels} and~\ref{fig:obstructions}.
+The Whitehead link shows why repeated indices matter. For its braid
+$(\sigma_1\sigma_2^{-1})^2\sigma_1$ and the Borromean braid
+$(\sigma_1\sigma_2^{-1})^3$, replace each under-meridian $b$ by
+$a^\epsilon b a^{-\epsilon}$ at a crossing of sign $\epsilon$ over
+which $a$ passes. Prepending $a^\epsilon$ to the conjugating word
+and removing the self-framing gives the following lowest-degree
+nonconstant terms in the Magnus expansions.
+\[
+ \begin{array}{ll@{\qquad}l}
+ \text{Whitehead link} & \lambda_2 &
+     \pm(X_1^2X_2-2X_1X_2X_1+X_2X_1^2)\\
+ \text{Borromean rings} & \lambda_3 & \pm(X_1X_2-X_2X_1)
+ \end{array}
+\]
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[t]{.566\linewidth}
+\centering
+\closedbraid{4.39}{90}{1,-2,1,-2}{4}{1}{strandA,strandA,strandA}{1.64}\hfill
+\closedbraid{4.21}{90}{1,-2,1,-2}{4}{2}{strandA,strandA,strandA}{1.23}\hfill
+\closedbraid{4.09}{90}{1,-2,1,-2}{4}{3}{strandA,strandA,strandA}{1.02}
+\caption{The figure-eight knot $4_1$ and its two and three
+zero-framed parallels. The braid has writhe zero, and parallel
+genus-one Seifert surfaces are disjoint.}\label{fig:parallels}
+\end{minipage}\hfill
+\begin{minipage}[t]{.395\linewidth}
+\centering
+\closedbraid{4.39}{54}{1,-2,1,-2,1}{5}{1}{strandA,strandB,strandB}{1.52}\hfill
+\closedbraid{4.39}{90}{1,-2,1,-2,1,-2}{6}{1}{strandA,strandB,strandC}{1.52}
+\caption{Whitehead link, $|\bar\mu(1122)|=1$,
+and Borromean rings, $|\bar\mu(123)|=1$.
+Both have zero pairwise linking numbers but fail
+\eqref{eq:push} \cite{Mi2,Atlas}.}\label{fig:obstructions}
+\end{minipage}
+\end{figure}
+
+\begin{proof}[Proof of relative concordance in \Cor{surfaces}]
+Let $S^{(0)},S^{(1)}$ satisfy \eqref{eq:push} with equal componentwise
+genera. We construct disjoint products $S_i^{(0)}\times I$ in
+$B^4\times I$ with these ends and with $L\times I$ fixed pointwise.
+
+\step{Doubling}
+Put $T=S^{(0)}\cup(L\times I)\cup(-S^{(1)})$ in
+$\partial(B^4\times I)=S^4$. The maps of both exterior groups to
+$\widehat{F}_m$ agree on $G_L$, since the same meridians generate every
+lower central quotient of $G_L$. By van Kampen the resulting map
+$\pi_1E_T\to\widehat{F}_m$ splits the meridian map at each finite stage.
+Surjectivity of the meridian map at each stage follows from generation
+on abelianization. Thus $Q=\pi_1E_T/\nil\pi_1E_T$ is finitely presented
+with the homology of a bouquet of $m$ circles by \Thm{residual}.
+The preferred framings agree along $L$, and the surface longitudes of $T$ die in $Q$ by
+\eqref{eq:push} on the two halves.
+
+\step{Spin structures}
+On each component of $T$ the preferred framing agrees with that
+from a Seifert hypersurface, since both have zero linking. Its spin
+structure therefore bounds. The associated quadratic form over
+$\Fp_2$ is the orthogonal sum of those on the halves \cite{Jo}.
+Its Arf invariant is zero, so the two forms have equal Arf invariant
+and dimension, hence are isometric. Interior Dehn twists realize an
+isometry relative to the boundary, since symplectic transvections
+generate and every nonzero mod-two vector lifts to a primitive class
+represented by a simple closed curve \cite[Ch.~6]{FaM}. This identifies
+$T=\partial H$ for $H=\coprod_i S_i^{(0)}\times I$. The quadratic
+form vanishes on the diagonal kernel of $H_1(T;\Fp_2)\to H_1(H;\Fp_2)$,
+so compression along a complete meridian disk system extends the
+spin structure over $H$.
+
+\step{Bordism}
+Using the bounding spin structure on each normal circle, form the
+closed spin manifold $X=E_T\cup_{T\times S^1}(H\times S^1)$. Extend
+the map to $BQ$ over each $H_i\times S^1$ through its meridian.
+The maps agree up to homotopy on the seam by asphericity. Signature
+additivity gives $\sigma(X)=0$, since the rim tori generating
+$H_2(E_T)$ come from the boundary and circle reflection reverses
+orientation on $H\times S^1$. As $BQ$ has the homology of a bouquet
+and $\Omega^{\mathrm{Spin}}_3(\mathrm{pt})=0$, the Atiyah--Hirzebruch
+spectral sequence identifies $\Omega^{\mathrm{Spin}}_4(BQ)$ with
+$\Omega^{\mathrm{Spin}}_4(\mathrm{pt})$, detected by signature
+\cite[p.~201]{MiS}. Thus $X$ bounds a connected spin $5$-manifold
+$W$ over $BQ$. The map $\pi_1W\to Q$ is onto already on $E_T$ and
+has finitely normally generated kernel by finite presentability.
+Spin surgery on disjoint interior circles representing normal
+generators makes it an isomorphism.
+
+\step{Filling}
+Attach $H\times D^2$ along $H\times S^1$ to form $B$ with
+$\partial B=S^4$. Meridians normally generate $Q$, so $\pi_1B=1$.
+They freely generate $H_1(W)$, hence $H_1(H\times S^1)\to
+H_1(W)\oplus H_1(H)$ is an isomorphism. After capping $B$ by a ball,
+Mayer--Vietoris gives $H_2(W)\onto H_2(M)$ for the resulting closed
+$M$. Thus $M$ is spin, since $H_1(M)=0$ and $w_2|_W=0$. As
+$H_2(Q)=0$, Hopf's sequence represents each class of $H_2(M)$ by a
+sphere in $\operatorname{int}W$, embedded and framed by general
+position and spin. Surgery preserves spin and $\pi_1W$, so we may
+repeat the argument.
+
+\step{Middle surgery}
+For a sphere of class $x$ with exterior $D$, meridian $b$ and
+framed push-off $a$, excision gives
+\[
+ H_3(M)\xrightarrow{\,\cdot x\,}\Z\xrightarrow{1\mapsto b}
+ H_2(D)\longrightarrow H_2(M)\longrightarrow0 .
+\]
+After surgery the second homology is $H_2(D)/\ang{a}$.
+For a primitive free generator $x$, the intersection map is onto,
+so $b=0$ and surgery removes one free summand. Once $H_2(M)$ is
+finite choose $x$ of order $r>1$. Now $b$ has infinite order and
+$ra=kb$. The rational linking number of the sphere with its parallel
+is $\pm k/r$. It vanishes by skew symmetry, since the two copies can
+be exchanged by an isotopy in the normal bundle. Hence $k=0$ and
+$a$ has order $r$. The new group has rank one, and quotienting by
+the infinite cyclic group generated by $b$ injects its torsion into
+$H_2(M)/\ang{x}$. Killing a primitive free generator leaves strictly
+less torsion than before. Iteration kills $H_2(M)$.
+
+\step{Boundary}
+Duality and simple connectivity now make $B$ contractible. The capped
+manifold is a homotopy $5$-sphere, hence standard since $\Theta_5=0$
+\cite{KM,Sm}. Disk isotopy gives $B\cong B^5$. An orientation-preserving
+boundary discrepancy can be isotoped to be supported inside a small
+disk disjoint from $T$, by matching on the complementary disk and
+using isotopy extension. Implement this isotopy in a collar. The
+resulting identification fixes $T$ pointwise, including the side
+annuli. The core $H\times\{0\}$ of the filling is the required
+concordance.
+\end{proof}
+
+\subsection{Homology cylinders and lower central length}\label{top:cyl}
+Let $\Sigma$ be a connected oriented surface of genus $g$ with
+$n\ge1$ boundary components. A homology cylinder is a $3$-manifold
+$V$ whose markings $i_\pm$ identify $\partial V$ with
+$\Sigma\cup_{\partial\Sigma}(-\Sigma)$ and induce homology
+isomorphisms into $V$. Marked homology cobordism classes form a
+group under stacking \cite[Definition~2.1]{So}.
+
+Take paths $\delta$ from a basepoint on one boundary circle to the
+other $n-1$ circles and the $2g$ standard based handle loops.
+The extended longitudes are the elements
+$[(i_+\circ\delta)(i_-\circ\delta)^{-1}]\in\pi_1V$.
+Their images modulo $\gamma_q\pi_1V$, identified via $i_+$ with
+elements of $\pi_1\Sigma/\gamma_q\pi_1\Sigma$, form Song's level-$q$
+extended Milnor invariant \cite[\S3A]{So}. Song's integral HE-closure
+is the acyclic closure used here. It is universal for maps to groups
+in which every finite system $t_i=w_i$ over the group with zero
+exponent sum of each variable in each word has a unique solution.
+
+\begin{prop}\label{pr:song}
+The extended Milnor invariants of a homology cylinder vanish at
+every level if and only if all its extended longitudes die in
+the integral HE-closure of its fundamental group.
+\end{prop}
+\begin{proof}
+Since $H_2(V)=0$, Hopf's sequence gives $H_2(\pi_1V)=0$.
+Thus $i_+$ is 2-connected on fundamental groups. By Stallings'
+theorem $\pi_1V$ has the lower central quotients of $F_{2g+n-1}$.
+By \Thm{residual} the kernel of $\pi_1V\to(\pi_1V)^{\acy}$ is
+$\nil\pi_1V$, the intersection of all $\gamma_q\pi_1V$.
+This proves the assertion for each extended longitude
+\cite[Definition~4.6 and Remark~4.8(2)]{So}.
+For $n=1$ see also \cite[Remark~6.4]{Sa}.
+\end{proof}
+
+\step{Lower central length}
+Continue the lower central series by intersection at limits and
+commutation with $G$ at successors. Its length is the first
+$\alpha$ with $\gamma_\alpha G=\gamma_{\alpha+1}G$. The following
+answers Cochran and Freedman's question for closed $3$-manifolds
+\cite[Problem~3.78(A)]{Kir}.
+
+\begin{prop}\label{pr:length}
+If $G$ is finitely generated and $G/\gamma_jG\cong F_m/\gamma_jF_m$
+for every finite $j$, its lower central series has length $\omega$
+for $m\ge2$, $2$ for $m=1$ and $1$ for $m=0$.
+\end{prop}
+\begin{proof}
+As in \Sec{sec:residual}, the series stabilizes by $\omega$, and
+$G/\gamma_{j+1}G$ determines $\gamma_jG/\gamma_{j+1}G$. For $F_m$ all
+these layers are nonzero if $m\ge2$ by Magnus--Witt. For $m=1$
+only the first survives, and for $m=0$ none do. The latter cases
+occur for $S^1\times S^2$ and $S^3$.
+\end{proof}
+
+\subsection{Sliceness of sphere links}\label{top:spheres}
+The slicing question appears for $2$-spheres in both Kirby lists
+\cite[Problem~1.56]{Kir}, \cite[Problem~4.40]{K3} and for every
+positive even dimension in \cite[\S4.4, (5)]{LO}.
+
+\begin{proof}[Proof of \Thm{links}\textup{(ii) and (iii)}]
+For a smooth link of $m$ two-spheres in $S^4$ the exterior group
+$G$ has $H_1(G)=\Z^m$ on meridians and $H_2(G)=0$ by Alexander
+duality and Hopf's sequence. By Stallings and \Thm{residual},
+$G/\nil G$ is finitely presented and has the integral homology
+of a bouquet of $m$ circles. In particular its second and fourth
+integral homology groups and its third homology with $\Z/2$
+coefficients vanish. Its weight is $m$ since the meridians normally
+generate it and its abelianization is $\Z^m$. Thus Cochran's slicing
+theorem \cite[Theorem~3.6]{C} applies to $G\onto G/\nil G$.
+To see that the exterior map is this very quotient,
+the circle surgeries in \cite[Theorem~3.2]{C} make the bordism
+map an isomorphism on $\pi_1$ relative to its boundary restriction.
+Subsequent surgeries on $2$-spheres preserve $\pi_1$ in dimension
+five. The slicing balls are handle cocores \cite[Proposition~3.1]{C},
+so their exterior recovers the bordism up to a collar.
+
+For (iii), Le Dimet's surgery argument \cite[Ch.~I, \S1]{LD}, as
+recorded in \cite[\S4.2]{LO}, gives locally flat PL sliceness in
+all positive even dimensions provided the Vogel localization of
+the meridian bouquet is aspherical. This is \Cor{loc}.
+\end{proof}
+
+\subsection{Ribbon links and cut numbers}\label{top:ribbon}
+Recall that $c(Y)=\corank\pi_1Y$, where $\corank G=\max\{r\mid
+G\onto F_r\}$. Geometrically, $c(Y)$ counts the maximum number of
+disjoint connected, properly embedded, two-sided surfaces with
+connected joint complement in $Y$ \cite[\S1]{HT}. Write $M(L)$ for
+zero surgery on $L$, filling along the preferred longitudes.
+
+\step{A ribbon presentation}
+A ribbon link bounds disjoint disks in $B^4$ with no radial maxima.
+In Figure~\ref{fig:band} the minima give the disks of an unlink.
+With basing paths in front, each back-to-front passage of the band
+through a disk gives a positive letter \cite{Hi1}.
+
+\begin{figure}[!htbp]
+\centering
+\side{.49}{\twolink{1}\par\labelpic{(a) Unlink and band core}}
+\hfill\side{.49}{\twolink{2}\par\labelpic{(b) Ribbon link $R_2$}}
+\caption{The dashed core on the left becomes the shaded band on the
+right. Reading from $u$ to $x$ gives the word $yuxy^{-1}$.}
+\label{fig:band}
+\end{figure}
+
+Besides a $0$-handle, the disk exterior has one $1$-handle per
+minimum and one $2$-handle for the band. Van Kampen gives
+\begin{equation}\label{eq:block}
+       B=\langle x,y,u\mid u=w x w^{-1}\rangle,\qquad w=yuxy^{-1}.
+\end{equation}
+
+\begin{lemma}\label{le:cyclicimage}
+Every homomorphism from $B$ to a free group has cyclic image.
+\end{lemma}
+\begin{proof}
+Put $a=ux^{-1}$. By conjugation the rational Alexander module
+$H_1([B,B];\Q)$ is a module over $\Lambda=\Q[X^{\pm1},Y^{\pm1}]$,
+the group ring of the abelianization. In the cover of the bouquet
+on $a,x,y$ with weights $(1,X,Y)$ the
+boundary row is $(0,X-1,Y-1)$. Its kernel has basis $a,[x,y]$ since $X-1,Y-1$ are
+coprime. The relator is $a[w,x]^{-1}$ with $w=yax^2y^{-1}$. For the lifted edge
+chain $d$ one has $d[w,x]=(1-X)dw+(X^2-1)dx$. The $a$ and $y$ entries of $dw$ are
+$Y$ and $1-X^2$, and the $y$ entry of $d[x,y]$ is $X-1$. Thus the only module
+relation is
+\[
+             (1+(X-1)Y)\,a+(1-X^2)[x,y]=0 .
+\]
+An epimorphism to $F_2$ identifies abelianizations and surjects on commutator
+subgroups. Hence the module would surject onto the Alexander module
+$\Lambda$ of $F_2$. The two coefficients in the relation are coprime,
+so every map to $\Lambda$ is a multiple of $(1-X^2,-1-(X-1)Y)$.
+Both entries vanish at $(-1,\tfrac12)$, so no such surjection exists.
+Any noncyclic free image would surject onto $F_2$.
+\end{proof}
+
+\medskip
+\noindent
+\begin{minipage}[c]{.50\linewidth}
+\raggedright
+\textit{The family of ribbon links.}\enspace
+For $m\ge2$ order each unordered pair of indices once. For each
+$(i,j)$ take a block \eqref{eq:block} in a separate ball, with
+$x=x_i$, $y=x_j$ and its own $u_{ij}$. Join minima with equal base
+labels by trees of exterior bands with trivial words. The resulting
+forest gives $m$ disjoint ribbon disks with boundary $R_m$ (Figure~\ref{fig:ribbonthree}).
+
+\smallskip
+Their exterior $D$ has group $G$ presented by the block relations
+with these identifications. The $2$-handle boundary matrix is the
+incidence matrix of the forest. Thus $H_1(D)=\Z^m$ on the $x_i$
+and $H_j(D)=0$ for $j>1$.
+\end{minipage}\hfill
+\begin{minipage}[c]{.465\linewidth}
+\centering
+\captionsetup{type=figure}
+\resizebox{.98\linewidth}{!}{\threeblock}
+\caption{The cyclic choice for $R_3$. Each component has a distinct
+shade of gray.}\label{fig:ribbonthree}
+\end{minipage}
+\par\medskip
+
+By \Lem{cyclicimage} the images of the $x_i$ in the rational
+abelianization of any free quotient of $G$ are pairwise dependent.
+They span, so the rank is at most one. Since $G\onto\Z$,
+$\corank G=1$.
+\begin{proof}[Proof of \Thm{freequot}\textup{(i)}]
+Remove a ball meeting $R_g$ in a trivial tangle of one arc per
+component. The remaining arcs have exterior $Y_g$ in the
+complementary ball, a homology handlebody of genus $g$ by duality.
+Closing the arcs, filling along longitudes and including into $D$ give
+\[
+  \pi_1Y_g\onto\pi_1E_{R_g}\onto\pi_1M(R_g)\onto G .
+\]
+The first map is onto because the punctured sphere surjects on the
+trivial tangle group, the last by the dual ribbon handles. The
+composite identifies $H_1$ on meridians. Both endpoint groups are
+finitely presented with $H_2=0$ by Hopf's sequence, so Stallings
+identifies their quotients modulo $\nil$. All maps to free groups
+factor through these quotients. Thus $c(Y_g)=1$, answering both
+questions of \cite[Questions~1.4--1.5]{HT} negatively for $g\ge3$.
+
+By Stallings' theorem the meridians make $\pi_1Y_g/\nil\pi_1Y_g$
+parafree of rank $g$. This quotient is torsion-free by residual
+torsion-free nilpotence, and hyperbolic and virtually compact special
+by \Thm{local}(ii). If it had more than one end, Stallings' ends
+theorem \cite{Ends} and torsion-freeness would give a nontrivial free
+splitting. Each factor has a nontrivial finitely generated torsion-free
+nilpotent quotient, hence maps onto $\Z$. This would give a free
+quotient of rank two, contradicting $c(Y_g)=1$.
+\end{proof}
+
+\subsection{Free quotients under homology cobordism}\label{top:freed}
+Freedman \cite[Problem~3.79]{Kir} asks for a free quotient inducing
+an isomorphism on $H_1$. A group is \emph{almost parafree of rank $m$}
+if it admits a map from $F_m$ inducing isomorphisms on all lower
+central quotients. The group $\pi_1M$ in \Thm{freequot}(ii) is almost
+parafree, yet no fundamental group in the integral homology cobordism
+class admits such a free quotient, since $b_1=m\ge2$.
+
+An integral homology cobordism from $M$ to $N$ is a compact oriented
+topological $4$-manifold with boundary $(-M)\sqcup N$ such that both
+boundary inclusions induce isomorphisms on integral homology.
+
+\begin{figure}[!t]
+\centering
+\begin{minipage}[c]{.555\linewidth}
+\centering
+\axeslink
+\caption{The ribbon link $R_2$ in two shades of gray, with its seven
+axes in black. The meridians label the descending strands.}\label{fig:axes}
+\end{minipage}\hfill
+\begin{minipage}[c]{.415\linewidth}
+\centering
+\closedbraid{6.5}{60}{-1,-1,-1,-2,1,-2}{6}{1}{black,black,black}{1.76}\par
+\caption{The companion $K=5_2$, the closure of
+$\sigma_1^{-3}\sigma_2^{-1}\sigma_1\sigma_2^{-1}$.}\label{fig:knot}
+\medskip
+\raggedright\small
+Orient each axis from left to right along its lower arc.
+For example, the third axis reads $yx$, conjugate to $xy$,
+and the fourth reads $uy^3=z$. The axes bound transverse disks
+at distinct heights.
+
+\medskip
+Using the reduced Burau matrices \cite[\S3.4]{KT}
+\[
+  A=\begin{pmatrix}-t&1\\0&1\end{pmatrix},
+  \qquad B=\begin{pmatrix}1&0\\t&-t\end{pmatrix},
+\]
+the braid in Figure~\ref{fig:knot} gives
+\[
+  \frac{\det(I-A^{-3}B^{-1}AB^{-1})}{1+t+t^2}
+   =t^{-4}(2t^2-3t+2).
+\]
+This verifies the Alexander polynomial up to a unit.
+\end{minipage}
+\par\bigskip
+\begin{minipage}{\linewidth}
+\centering\small
+\captionsetup{type=table}
+\caption{Infection axes in a block, with coordinates in the basis $([x],[y])$.}\label{tab:axes}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lccccccc@{}}
+\toprule
+Word in $G$ & $x$ & $y$ & $xy$ & $z$ & $xz$ & $zy$ & $xzy$\\
+Strands enclosed & $1$ & $6$ & $6$--$7$ & $2$--$5$ & $1$--$5$ & $2$--$6$ & $1$--$6$\\
+Coordinates in $H_1(D)$ & $(1,0)$ & $(0,1)$ & $(1,1)$ & $(1,3)$ & $(2,3)$ & $(1,4)$ & $(2,4)$\\
+\bottomrule
+\end{tabular*}
+\par\bigskip
+\normalsize\raggedright
+The seven fingers in Figure~\ref{fig:axes} run in front, preserving
+the based meridians. The lower arc passes behind consecutive strands
+and reads their product up to conjugacy. The directions in
+Table~\ref{tab:axes} are pairwise distinct over $\Q$ and nonzero
+modulo $3$. Only individual meridians repeat across blocks, leaving
+$m+5\binom m2$ axes, or $7$, $18$, $34$ for $m=2,3,4$ respectively.
+\end{minipage}
+\end{figure}
+
+\step{The starting manifold}
+For $M_0=\partial D=M(R_m)$ remove from $\operatorname{int}D$ a
+regular neighborhood of an embedded bouquet of circles representing
+a homology basis. The inclusion of the bouquet is a homology equivalence,
+so excision and duality give a homology cobordism $W_0$ between
+$Y=\#^m(S^1\times S^2)$ and $M_0$, with $\pi_1W_0=G$ by general
+position. Thus $\corank G=1$ alone cannot obstruct a free quotient
+up to cobordism. We modify $M_0$ by infection.
+
+\step{The seven words}
+In each block put $z=uy^3$. The triple $(x,z,y)$ generates $B$ and
+has seven nonempty increasing subwords
+\begin{equation}\label{eq:words}
+      x,\quad y,\quad xy,\quad z,\quad xz,\quad zy,\quad xzy .
+\end{equation}
+Represent these words by axes in $E_{R_m}$ using $\pi_1E_{R_m}\onto G$,
+keeping each meridian once. Crossing changes among and within the
+axes away from $R_m$ make them an unlink without changing their free
+homotopy classes. See Figure~\ref{fig:axes} and Table~\ref{tab:axes}.
+
+\step{Infection}
+The companion $K=5_2$ in Figure~\ref{fig:knot} has Alexander
+polynomial $\Delta_K(t)=2t^2-3t+2$ \cite{Atlas}. Its roots
+$\zeta^{\pm1}$ have modulus one and infinite order since
+$\zeta+\zeta^{-1}=3/2$ is not an algebraic integer.
+Replace each axis neighborhood by $E_K$, interchanging meridian
+and preferred longitude. This is meridional filling of $K$ in a
+separate ball for each axis, so the new link $L_m$ lies in $S^3$.
+Map each $E_K$ back to the solid torus by abelianization to the
+core, adjusted on a collar to the gluing map. This collapse is a
+homology equivalence preserving meridians and hence zero framings
+by linking numbers. It extends to a homology equivalence
+$M=M(L_m)\to M_0$.
+
+\step{Transport to finite quotients}
+Suppose $W$ is an integral homology cobordism from $M$ to $N$ with $c(N)\ge2$.
+Realize an epimorphism $\pi_1N\onto F_2$ by a map to $U=S^1\vee S^1$.
+Consider
+\begin{equation}\label{eq:zig}
+ Y\longrightarrow W_0\longleftarrow M_0\longleftarrow M
+   \longrightarrow W\longleftarrow N\longrightarrow U .
+\end{equation}
+All but the last arrow are integral homology equivalences. Thus
+By Stallings' theorem $\pi_1M$ has the lower central quotients of
+$F_m$, independently of $W$. The meridians give these isomorphisms
+by generation on $H_1$ and Hopficity of finitely generated nilpotent groups. Transporting
+the last map through the isomorphisms gives
+\begin{equation}\label{eq:beta}
+ G\xrightarrow{\,f\,}\widehat{F}_2\longrightarrow \widehat{F}_2^{(3)},
+\end{equation}
+where $\widehat{F}_2^{(3)}$ denotes the pro-$3$ completion of $F_2$.
+The second arrow exists since finite $3$-groups are nilpotent.
+Write $b$ for the composite.
+With basepoints and connecting paths fixed, all maps to each finite
+quotient of $\widehat{F}_2^{(3)}$ are compatible.
+
+Since $G\xrightarrow f\widehat{F}_2\to\Z^2$ is onto, choose a pair
+$x_i,x_j$ with independent images. All seven words in its block
+then have nonzero abelianization in $\Z^2$. We use finite covers
+to show that their images in $\widehat{F}_2^{(3)}$ are individually conjugate to
+discrete words, i.e.\ elements of $F_2\subset \widehat{F}_2^{(3)}$. Traces will let
+us use these conjugacies simultaneously.
+
+\Needspace{10\baselineskip}
+\subsection{Torsion in finite covers}\label{top:parity}
+Write $H_X=H_1(X)/\mathrm{torsion}$. A marking $H_X\to A$ in a free abelian
+lattice gives coefficients in $R=\C[A]$ with involution
+$ct^v\mapsto\bar c t^{-v}$. Write $\delta_X^A$ for the order of the
+torsion in $H_1(X;R)$ up to units, omitting the superscript for
+the identity marking. At a height-one prime its multiplicity is the
+localized torsion length. Since $\operatorname{coker}\partial_2$
+modulo $H_1$ is torsion-free, local Smith form gives $\delta_X^A$
+as the gcd of the maximal-rank minors of $\partial_2$ (empty minor
+$1$). Flatness gives monomial substitution under finite-index lattice extensions. For related duality see \cite[Theorem~2.4]{CF}.
+
+\begin{lemma}\label{lem:parity}
+Let $V$ be a rational homology cobordism between closed oriented $3$-manifolds
+$X,X'$ with $b_1\ge2$. Suppose $H_V$ embeds in $A$ with finite index. At every
+height-one prime fixed by the involution, $\delta_X^A$ and $\delta_{X'}^A$ have
+equal multiplicities modulo two.
+\end{lemma}
+\begin{proof}
+Localize at the prime to obtain a discrete valuation ring $S$ with
+involution and fraction field $E$. Use finite CW models and mapping
+cylinders also for topological manifolds \cite[Theorems~3.16 and
+A.15]{FNOP}. Both relative complexes are acyclic over $E$, since
+boundary ranks cannot decrease from the augmentation to the generic
+point. Write $t_i$ for torsion length over $S$ and, for an end $Z$,
+$d_i(Z)$ for the colength of $H_i(Z;S)$ in $H_i(V;S)$ modulo torsion.
+Taking cokernel lengths minus kernel lengths in the exact sequence gives
+\[
+  \sum_i(-1)^i\ell_S H_i(V,Z;S)
+  =\sum_i(-1)^i\big(d_i(Z)+t_i(V)-t_i(Z)\big).
+\]
+The two left sides are negatives by relative duality and universal
+coefficients, since only $\operatorname{Ext}^1$ survives, pairing
+degrees $i$ and $3-i$.
+
+The $E$-isomorphism between the ends preserves intersection pairings,
+as cohomology classes extend over $V$ and the fundamental classes
+agree there. The free $S$-lattices in complementary degrees are dual
+by Poincar\'e duality and universal coefficients. Hence the transition
+matrices are inverse adjoints in dual bases, so their determinant
+valuations $d_i(X)-d_i(X')$ cancel in pairs modulo two.
+On either end $H_0(Z;S)=0$ since two independent monomials minus one
+are coprime. Duality gives $t_2(Z)=t_3(Z)=0$. Subtracting modulo two
+leaves $t_1(X)\equiv t_1(X')$.
+\end{proof}
+
+\step{Compatible covers}
+For any finite quotient $\widehat{F}_2^{(3)}\onto D_0$ of order $d$, bars denote the
+corresponding regular covers in \eqref{eq:zig}. They are connected
+by surjectivity on the Frattini quotient. Every arrow before $U$
+lifts to a homology equivalence over $\Fp_3$ and $\Q$. Indeed, its
+relative mapping cylinder complex is acyclic modulo $3$. Filtering
+$\Fp_3[D_0]$ by trivial one-dimensional factors gives acyclicity
+modulo $3$ on covers by exactness, hence over $\Q$ by finite
+generation. Comparison with $\bar Y$ gives $b_1=1+d(m-1)$ over
+both fields.
+
+Identify these rational first homologies and let $A$ be the sum of
+their integral lattices, a common finite-index extension with deck
+action. The Alexander module of $\bar Y$ is torsion-free since its
+group is free and the module is computed on a graph. Applying
+Lemma~\ref{lem:parity} to $\bar W_0$ and $\bar W$ gives at every
+invariant prime
+\[
+   \operatorname{ord}\delta_{\bar M_0}^A\equiv0,\qquad
+   \operatorname{ord}\delta_{\bar M}^A\equiv\operatorname{ord}\delta_{\bar N}^A\pmod2 .
+\]
+
+\subsection{Recovering the lifted axes}\label{top:axes}
+For an axis $s$ let $r_s$ be the order of its image in $D_0$. Its $d/r_s$ lifts
+have classes $v_{s,j}\in H_{\bar M_0}\subset A$, each projecting to $r_s[s]\ne0$
+downstairs.
+
+\begin{lemma}\label{lem:descent}
+All $v_{s,j}$ lie in $H_{\bar N}$. In $\C[H_{\bar N}]$ one has
+\[
+  \Phi=\prod_{s,j}(t^{v_{s,j}}-\zeta^{r_s})(t^{v_{s,j}}-\zeta^{-r_s})
+  \ \mid\ \delta_{\bar N}.
+\]
+\end{lemma}
+\begin{proof}
+\emph{Infection.} Over $\C[A]$ we have, up to a unit,
+$\delta_{\bar M}^A\doteq\delta_{\bar M_0}^A\Phi$.
+Indeed, at $v=v_{s,j}$ the solid torus is replaced by the $r_s$-fold
+cyclic cover of $E_K$. Deck and coefficient maps factor through
+collapse, so the meridian power maps to $v$ and the lifted longitude
+to zero. The infinite cyclic cover is unchanged, with deck generator
+raised to the $r_s$-th power. Its distinct eigenvalues on complex
+first homology become $\zeta^{\pm r_s}$, giving order
+$(t^v-\zeta^{r_s})(t^v-\zeta^{-r_s})$ by extension of scalars.
+The solid torus had $H_1=0$ since $v\ne0$. On the boundary torus
+the lifted longitude generates twisted $H_1$ and bounds a lifted
+Seifert surface with trivial coefficients. The torus maps
+isomorphically on $H_0$ to either piece, so Mayer--Vietoris adds
+exactly the indicated summands.
+
+\emph{Distinct directions.} Different axes are nonparallel downstairs
+by Table~\ref{tab:axes}. For one axis map a bouquet of $m$ circles
+to $D$ with first loop $s$, completing $[s]$ to a basis modulo $3$.
+This mod-$3$ homology equivalence lifts to a rational homology
+equivalence of connected covers for $G\xrightarrow b \widehat{F}_2^{(3)}\onto D_0$
+by \Sec{top:parity}. In the covered bouquet the lifts of $s$ are
+edge-disjoint cycles, hence independent. Their images in $\bar D$
+are those of the lifted axes up to indexing, so the latter are
+independent already in $H_1(\bar M_0;\Q)$.
+
+\emph{Descent.} Each binomial splits into distinct prime binomials
+in the primitive direction of $v$, invariant as ideals since the
+constants have modulus one. The two fibers are disjoint since $\zeta$
+has infinite order. By Lemma~\ref{lem:parity} these factors are precisely the
+invariant primes of odd multiplicity in $\delta_{\bar N}^A$.
+
+For $\chi\in\Hom(A/H_{\bar N},S^1)$, the substitution
+$t^u\mapsto\chi(u)t^u$ commutes with the involution and fixes
+$\delta_{\bar N}^A$ represented in the smaller ring. It permutes
+the above primes preserving directions, so multiplication by $\chi(v)$
+preserves $\{\zeta^{r_s},\zeta^{-r_s}\}$. Their ratio has infinite
+order, hence $\chi(v)=1$. Characters separate the finite quotient,
+giving $v\in H_{\bar N}$. Faithful flatness gives the divisibility
+in the smaller ring.
+\end{proof}
+
+\step{Projection to a graph}
+In $\bar U$ the edges $(h,l)$ go from $h\in D_0$ to $h\bar f_l$
+for the two free generators $f_l$. The lifted map gives an equivariant
+$q:H_{\bar N}\to H_1(\bar U;\Z)\subset\Z^{2d}$ in the edge basis.
+The cycles $q(v_{s,j})$ are integral by Lemma~\ref{lem:descent}.
+Their signed edge counts by label are $r_s[b(s)]$, where $[b(s)]\in\Z^2$
+denotes abelianization via $f$ in \eqref{eq:beta}.
+Indeed, the rational homology identifications in \eqref{eq:zig}
+commute with projection, and a lifted axis traverses $s$ exactly
+$r_s$ times downstairs.
+
+\subsection{Bounded cycles and conjugacy}\label{top:graph}
+\begin{lemma}\label{lem:bound}
+There is a constant $C$ independent of the finite quotient such that $\|q(v_{s,j})\|_1\le Cr_s$.
+\end{lemma}
+\begin{proof}
+Use a finite one-vertex CW model of $N$ with edges mapped to fixed
+words in $U$. For any nonzero maximal-rank minor of $\partial_2$
+for $\bar N$ over $\C[H_{\bar N}]$, the Newton polytope projected
+by $q$ lies up to translation in an $\ell^1$ ball of radius $C_0d$.
+Indeed each boundary term records a lifted prefix of an attaching
+word, closed by chosen paths from the basepoint to its endpoints.
+The prefix has uniformly bounded length in $\bar U$, allowing for
+inverse edges. In a determinant term the path contributions have
+fixed sum, since each selected row and column occurs once. The size
+of the minor is at most $d$ times the number of $2$-cells of $N$.
+
+By Lemma~\ref{lem:descent} the minor is divisible by $\Phi$. Newton
+polytopes add under multiplication, as seen by maximizing a generic
+linear functional. Projecting the polytopes without specializing
+coefficients puts a translate of $\sum_j[0,2q(v_{s,j})]$ in the same
+ball for each $s$. Opposite corners give
+\[
+ \left\|\sum_j\epsilon_j q(v_{s,j})\right\|_1\le C_0d,\quad \epsilon_j=\pm1.
+\]
+Let $u=q(v_{s,1})$ for the lift based over the identity.
+Its stabilizer $H=\ang{\overline{b(s)}}$ has order $r_s$ and fixes $u$.
+The $q(v_{s,j})$ are translates indexed by $D_0/H$, so for each edge
+$(h,l)$ we have
+$\sum_j q(v_{s,j})(h,l)^2=r_s^{-1}\sum_{a\in D_0}u(a,l)^2$.
+
+Average over independent random signs. For $Z=\sum_j\epsilon_j c_j$,
+H\"older and $\mathbb E Z^4\le3(\mathbb E Z^2)^2$ give
+$\mathbb E|Z|\ge\|c\|_2/\sqrt3$. Summing over edges and cancelling
+$d$ gives
+\[
+ \frac{\|u\|_2}{\sqrt{r_s}}\le
+ \sum_{l=1}^2\left(r_s^{-1}\sum_{a\in D_0}u(a,l)^2\right)^{1/2}
+ \le\sqrt3 C_0 .
+\]
+Integrality now gives $\|u\|_1\le\|u\|_2^2\le3C_0^2 r_s$.
+\end{proof}
+\begin{lemma}\label{lem:graph}
+If $[b(s)]\ne0$, then $b(s)$ is conjugate in $\widehat{F}_2^{(3)}$ to an element of $F_2$.
+\end{lemma}
+\begin{proof}
+In the notation of Lemma~\ref{lem:bound}, assign each edge of
+$H\backslash\bar U$ the common coefficient of $u$ on its lifts.
+Lifting a vertex verifies the cycle condition. The norm and label
+counts divide by $r_s$, giving an integral cycle of length at most $C$
+with counts $[b(s)]$. Reverse negative edges and decompose into
+directed circuits. Only finitely many lists of label words occur,
+so one list $(w_i)$ recurs along a subsequence of a nested cofinal tower of finite quotients of $\widehat{F}_2^{(3)}$. Each circuit based at $Hh$ gives $hw_ih^{-1}\in H$. The
+closed sets of possible conjugators and exponents at these levels
+are nested and nonempty. Compactness in $\widehat{F}_2^{(3)}\times\Z_3$ gives
+\[
+  g_iw_ig_i^{-1}=b(s)^{\alpha_i},\qquad \alpha_i\in\Z_3,\qquad \sum_i[w_i]=[b(s)].
+\]
+A nonzero coordinate of $[b(s)]$ in $[w_i]=\alpha_i[b(s)]$ shows
+$\alpha_i\in\Q$ and $\sum_i\alpha_i=1$. Write $\alpha_i=n_i/b_0$ with $3\nmid
+b_0$, dropping zero terms and ordering so $3\nmid n_1$. This is possible since
+$\sum_i n_i=b_0$. Then $w_i^{n_1}$ is conjugate to $w_1^{n_i}$ in $\widehat{F}_2^{(3)}$, hence in
+$F_2$ by Paris \cite[Theorem~3.2]{Pa}. Choose conjugates $v_i$ in $F_2$ with
+$v_i^{n_1}=w_1^{n_i}$. They commute since each lies in the cyclic centralizer of
+$w_1$. Thus $(\prod_i v_i)^{n_1}=w_1^{b_0}$ is conjugate to $b(s)^{n_1}$. Taking
+$n_1$-st powers is bijective in every finite $3$-group, hence also
+in $\widehat{F}_2^{(3)}$. It follows that $b(s)$ is conjugate to the discrete word
+$\prod_i v_i$.
+\end{proof}
+
+\subsection{A one-variable trace argument}\label{top:trace}
+For $B$ in \eqref{eq:block} use the generators $(x,z,y)$ with
+$z=uy^3$. Traces ignore conjugators.
+
+\begin{lemma}\label{lem:trace}
+Suppose a homomorphism $B\to\widehat{F}_2$ has rank two on abelianization.
+If the image of each of the seven products in $\widehat{F}_2^{(3)}$ is conjugate to a
+discrete word in $F_2$, then $B$ has a noncyclic free image.
+\end{lemma}
+\begin{proof}
+\emph{Two rotations.} In the Hamilton quaternions over $\Q[[t]]$, with $\mathbf
+i^2=\mathbf j^2=-1$ and $\mathbf i\mathbf j=-\mathbf j\mathbf i$, send the two
+free generators to
+\[
+  c+s\mathbf i,\qquad c+s\mathbf j,\qquad
+  c=\frac{1-t^2}{1+t^2},\qquad s=\frac{2t}{1+t^2}.
+\]
+These integral norm-one series are $1$ modulo $t$. The degree
+filtration makes the group of such units nilpotent modulo $t^a$, giving a
+representation of $\widehat{F}_2$ and hence of $B$. For an element with
+abelianization $(a,b)\in\Z^2$ the linear term is $2t(a\mathbf i+b\mathbf j)$.
+Thus taking the linear term maps the image of $B$ onto a rank-two lattice.
+
+\step{Traces}
+Trace is twice the scalar part. For discrete words it lies in $\Q[c]$,
+since odd products of $\mathbf i,\mathbf j$ are pure and $s^2=1-c^2$.
+Modulo $(3^b,t^a)$ the units congruent to $1$ modulo $t$ form a finite
+$3$-group by the degree filtration, so reduction factors through $\widehat{F}_2^{(3)}$.
+Conjugacy gives equality of traces in every reduction. These separate
+integral series, so all seven traces lie in $\Q[c]$.
+
+For norm-one quaternions the identities
+$A^{-1}=\tr(A)-A$, $A^2=\tr(A)A-1$ and
+\[
+ BA=-AB+\tr(A)B+\tr(B)A+
+                  \big(\tr(AB)-\tr(A)\tr(B)\big)1
+\]
+eliminate inverses and repeated neighbors and sort letters in the order
+$x,z,y$. Induction on length and then inversions expresses every
+trace in the seven traces and constants, hence in $\Q[c]$.
+
+\step{A free action}
+Over $\Q((t))(\sqrt{-1})$ the quaternions split as two-by-two
+matrices with determinant equal to the norm. On the field generated
+over $\Q(c)$ by $\sqrt{-1}$ and the entries of the three generator
+matrices, extend the valuation at infinity by the Gauss valuation
+on a transcendence basis, then extend over the remaining finite
+extension and normalize.
+
+Act on the lattice tree for $\SL_2$ over this discretely valued
+field \cite[II, \S1]{Se}. Determinant one excludes inversions and
+forces any element preserving a homothety class to preserve the
+lattice itself. Its trace is integral at infinity, hence constant
+as a polynomial in $c$, and equal to $2$ at $t=0$. Its scalar part
+is thus one, so the squares of its pure coordinates sum to
+zero in the ordered field $\Q((t))$. Thus the action is free. The image is free by Bass--Serre theory and noncyclic by the linear term.
+\end{proof}
+
+\begin{proof}[Proof of \Thm{freequot}\textup{(ii)}]
+For the pair chosen in \Sec{top:freed}, $B\to G\xrightarrow f
+\widehat{F}_2$ has rank two on abelianization. All seven words
+have nonzero abelianization, so Lemmas~\ref{lem:graph} and
+\ref{lem:trace} contradict \Lem{cyclicimage}. Thus $c(N)<2$,
+and $b_1(N)=m$ gives $c(N)=1$.
+\end{proof}
+
+\clearpage
+\subsection{Sublinks of homology boundary links}\label{top:sublinks}
+\noindent
+\begin{minipage}[c]{.427\linewidth}
+\centering
+\captionsetup{type=figure}
+\resizebox{!}{208mm}{\wholelink}
+\caption{The two components of $L_2$ after infection along all
+seven axes.}\label{fig:L2}
+\end{minipage}\hfill
+\begin{minipage}[c]{.55\linewidth}
+\small
+Levine and Orr \cite[\S4.4, (7)]{LO} ask whether every sublink of a
+homology boundary link is concordant to a homology boundary link.
+The remarks following Freedman's problem \cite[Problem~3.79]{Kir}
+ask the same question for links with $\bar\mu=0$. The two-component
+link drawn in Figure~\ref{fig:L2} gives a negative answer to both.
+
+\begin{proof}[Proof of \Thm{freequot}\textup{(iii)}]
+By Hillman's theorem \cite[Theorem~1]{Hi2}, $R_2$ is a sublink of
+a ribbon link whose zero surgery is a connected sum of copies
+of $S^1\times S^2$. In particular the full link is a homology
+boundary link. Move its extra components off the axes and infect
+the entire link. Collapse surjects on exterior groups, since each
+knot group maps onto the old solid torus group. The old free quotient
+therefore persists. This realizes $L_2$ itself as a sublink and
+gives $\bar\mu_{L_2}=0$.
+
+\smallskip
+Suppose $L_2$ were locally flat concordant to a homology boundary
+link $J$. By Mayer--Vietoris, filling the concordance exterior along
+the zero framings gives an integral homology cobordism between $M(J)$
+and $M(L_2)$ \cite[\S1B]{CP}. An epimorphism $G_J\onto F_2$ identifies
+abelianizations. The linking number remains zero under concordance,
+so each longitude of $J$ is zero in homology. It commutes with its
+meridian, whose image has nonzero abelianization. The centralizer
+of this image in $F_2$ is cyclic and injects into $\Z^2$.
+Both longitudes therefore die. The epimorphism descends to
+$\pi_1M(J)\onto F_2$, contradicting part~(ii).
+\end{proof}
+
+Thus even up to concordance the class of homology boundary links is
+not closed under passage to sublinks. This argument is independent of
+\Thm{links}(i).
+\par\medskip
+\noindent\textit{Reading Figure~\ref{fig:L2}.}\enspace
+The two shades distinguish the components of $R_2$. Each label identifies
+an axis from Table~\ref{tab:axes}. The strands through its disk follow
+zero-framed parallels of the open knot in Figure~\ref{fig:knot}.
+The last block is enlarged below.
+\par\medskip
+\centering
+\captionsetup{type=figure}
+\resizebox{.64\linewidth}{!}{%
+\begin{tikzpicture}[x=6.45mm,y=3.92mm,line cap=round,line width=.42pt]
+\def\hK{.85pt}
+\parallelK{1}{6}
+\foreach \i in {1,...,6}{
+ \getstrand{\i}\pgfmathsetmacro{\xx}{1+.102*(\i-3.5)}
+ \draw[draw=\lc] (\xx,0)--(\xx,1.05) (\xx,-9.6)--(\xx,-10.65);}
+\end{tikzpicture}}
+\caption{The six parallels at $xzy$. Four positive curls cancel
+the writhe $-4$ of the braid to give the zero framing.}
+\label{fig:detail}
+\end{minipage}
+
+\clearpage
+\section*{Appendix. Finite division}\label{sec:choice}
+\addcontentsline{toc}{section}{Appendix. Finite division}
+We prove \Lem{char} and the intersection formula \eqref{eq:intersection}
+by the same argument. For a single cyclic quotient, division at the
+lowest degree requires inverting just one coefficient. Passing to a
+finer series will make this coefficient a scalar times a group element.
+
+Let $D_H$ be a Linnell division ring for $k[H]$. Consider a series
+\begin{equation}\label{eq:flag}
+ H=H_0\triangleright H_1\triangleright\cdots\triangleright H_s=N,
+ \qquad H_i/H_{i+1}\cong\Z,\qquad N\trianglelefteq H .
+\end{equation}
+Choose a positive generator in each quotient and lift the first
+generator to $t$. For $x\in D_H$ define the coefficient
+$x_i\in D_{H_1}$ by $x_i t^i=L_{i+1}x-L_i x$, using
+\eqref{eq:cuts}. Then
+\[
+                (xy)_n=\sum_{i+j=n}x_i\,t^i y_j t^{-i}.
+\]
+Indeed for $x,y\ne0$ one need only divide $x$ through degree
+$n-\ldeg(y)$ and $y$ through degree $n-\ldeg(x)$. This gives the usual
+finite product formula for polynomials.
+
+Repeat the operation down to $D_N$. Each iterated coefficient
+$x_{i_1,\ldots,i_s}$ is obtained by finitely many divisions.
+For $x\ne0$ its \emph{initial coefficient} is obtained by taking
+the lowest nonzero degree at each step. For $s=0$ the sole coefficient
+is $x$ itself.
+
+\begin{divlem}
+Let a family of series \eqref{eq:flag} contain the trivial series.
+Suppose each series has finitely many conjugates and admits extensions
+in the family separating any prescribed finite subset of $N$ into
+distinct cosets of the new last term. Let $R\subset D_H$ be generated
+as a ring by $k[H]$ and finitely many elements. There is a series for
+which all iterated coefficients of elements of $R$ lie in $k[N]$.
+This also holds with all signs reversed. In particular,
+\[
+                          R\cap (D_N*(H/N))=k[H].
+\]
+\end{divlem}
+\begin{proof}
+For a fixed series impose the coefficient condition for all its
+conjugates and both choices of sign. Use one lift for each generator.
+Changing a lift only multiplies
+the coefficients on the right by group elements, up to reindexing.
+Indeed this holds at the first step, and right multiplication by a
+group element translates the degrees and multiplies each coefficient
+on the right by a group element. The condition persists when the
+series is extended at the bottom.
+
+\step{Ring operations}
+The elements satisfying this condition form a ring containing $k[H]$.
+Such an element $x\ne0$ has its inverse in the ring if each of its
+initial coefficients lies in $k^\times N$. We prove both assertions
+by induction on $s$, allowing any finite collection of oriented series
+closed under conjugation. The case $s=0$ is clear. Fix a first
+quotient and its generator. The remaining series in $H_1$ are closed
+under conjugation by $H_1$ and by $t$, since conjugation preserves
+the generator of $H/H_1$. By induction their coefficient condition
+defines a subring of $D_{H_1}$ invariant under conjugation by $t$.
+The product formula now gives closure under multiplication. For inversion
+put $a=\ldeg(x)$. By induction $x_a$ is a unit in the coefficient ring.
+In $xy=1$ the equation in degree $a+j$ determines $y_j$ from
+\[
+         x_a t^a y_j t^{-a}
+         =\delta_{a+j,0}-\sum_{i>a}x_i t^i y_{a+j-i}t^{-i}.
+\]
+Starting at $j=-a$, this gives every coefficient in the required ring.
+
+\step{Choosing the series}
+Write the generators of $R$ over $k[H]$ as rational expressions.
+Work from the innermost inversions outwards. Just before inverting
+$x$, its finitely many initial coefficients lie in $k[N]$. Extend the
+series to separate their supports. Now each initial coefficient is
+a scalar times a group element, so the preceding argument applies.
+After finitely many extensions we are done. For $x\in D_N*(H/N)$
+the iterated coefficients are just its finitely many coset coefficients,
+which proves the intersection formula.
+\end{proof}
+
+\newpage
+\Needspace{3.5\baselineskip}
+\pdfbookmark[2]{Choosing the character}{choiceproof}
+\begin{proof}[Proof of \Lem{char}]
+Let $\Fpro$ be the closure of $G$, a free pro-$p$ group of finite
+rank. With $\Phi$ denoting the Frattini subgroup, take the following
+chains as in \cite[\S6]{OS},
+\[
+ G_i=G\cap\Phi^i(\Fpro),\qquad N_0=G,\qquad
+ N_{i+1}=\ker\bigl(G_i\to H_1(G_i;\Q)\bigr).
+\]
+The $G_i$ are normal of $p$-power index with trivial intersection.
+The $N_i$ are descending and normal by functoriality. Since
+$\Phi^i(\Fpro)$ has torsion-free continuous abelianization,
+$N_{i+1}$ maps trivially to it and lies in $G_{i+1}$. Thus both
+$N_i/N_{i+1}$ and $G_{i+1}/N_{i+1}$ lie in the free abelian group
+$G_i/N_{i+1}$ of finite rank.
+
+Refine the factors $N_i/N_{i+1}$ into infinite cyclic factors.
+Each series ending at $N_j$ has finitely many conjugates since
+$[G_j,N_i]\le N_{i+1}$ for $i<j$. As $\bigcap_j N_j=1$, the finite
+division lemma applies to $\mathcal L$. Take the resulting $N=N_j$
+and $U=G_j$ with $j\ge1$. Then $U/N$ is free abelian of positive
+rank, since $G$ has infinite image in the continuous abelianization
+of $\Fpro$.
+
+\step{Coset coordinates}
+The coefficient condition passes to the $D_U$-coordinates for the
+series intersected with $U$. To see this, take $N\le U\trianglelefteq H$
+of finite index in \eqref{eq:flag}. Let $V=U\cap H_1$ and lift the
+positive generator $t^dH_1$ of $UH_1/H_1$ to $w\in U$. For $v$ representing
+$V\backslash H_1$, the $vt^r$, $0\le r<d$, represent $U\backslash H$.
+For $y_{vr}\in D_U$ we have
+\[
+ x=\sum_{v,r}y_{vr}v t^r
+ \quad\Longrightarrow\quad x_{dj+r}=\sum_v (y_{vr})_j\, w^j v t^{-dj},
+\]
+where the coefficients on the right use $w$. Indeed the lowest
+$t$-degree on $D_U$ is $d$ times the lowest $w$-degree, first for
+polynomials and then for fractions. Thus the two finite divisions
+agree after grouping degrees. For fixed $j$ the $w^j v t^{-dj}$
+represent $V\backslash H_1$, since $w$ normalizes $V$. We can therefore
+apply induction to the coordinates of $x_{dj+r}$ over $D_V$.
+Changing representatives just permutes coordinates
+and multiplies them on the right by group elements. Apply this to
+$sx$ for $x\in\mathcal L$ and all coset representatives $s$.
+
+\step{One character}
+Order $U/N\cong\Z^q$ lexicographically in a basis adapted to this series.
+Write each coordinate $y=f g^{-1}$ with $f,g\in D_N*(U/N)$
+\cite[Lemma~3.2]{OS}. For $M$ large the weights $(M^{q-i})_{i=1}^q$
+define an epimorphism $\psi:U/N\onto\Z$ strictly preserving the order
+on each denominator support. Regard $\psi$ as a character of $U$
+with $N\le K$.
+
+Write $y[\alpha]$ for the iterated coefficient in degree
+$\alpha\in U/N$ multiplied by the corresponding product of lifts,
+so $y[\alpha]\in k[U]$. Normalize $f,g$ on the right by the inverse
+of the lowest term of $g$. Then $g=1-b$, with $\beta>0$ and
+$\psi(\beta)>0$ for every $\beta\in\operatorname{supp} b$.
+Since $U/N$ is abelian, multiplication by a homogeneous term of degree
+$\beta$ translates degrees by $\beta$. Hence $y=f+yb$ gives
+\[
+     y[\alpha]=f[\alpha]+
+       \sum_{\beta\in\operatorname{supp} b}y[\alpha-\beta]b[\beta].
+\]
+The nonzero degrees of $y$ are well ordered lexicographically,
+since at each step the next degree is bounded below once the preceding
+degrees are fixed. By induction in this order they belong to
+$\operatorname{supp} f$ plus the monoid generated by $\operatorname{supp} b$.
+Only finitely many of these degrees have
+$\psi(\alpha)<a$ for a fixed integer $a$.
+
+Consequently $z=\sum_{\psi(\alpha)<a} y[\alpha]$ is a finite sum
+in $k[U]$. The recurrence shows that $\ldeg(f-zg)\ge a$.
+Since $\ldeg(g)=0$ we have $\ldeg(y-z)\ge a$, so $z=L_a y$.
+Reversing all signs and using $-\psi$ with cutoff $1-a$ gives
+$H_a y\in k[U]$.
+\end{proof}
+
+\subsection*{Note added.}
+After we had obtained the main results of this paper, the preprint
+of Tursunbaev and Ignatev \cite{TI} appeared. Their Theorem~1.1
+asserts the strong parafree conjecture and, for nontrivial finitely
+generated parafree groups, the existence of the epimorphisms with
+free kernel in \Thm{local}. Our work was carried out independently
+of theirs.
+
+\clearpage
+\begingroup
+\fontsize{9.45}{11.15}\selectfont
+\begin{thebibliography}{FNOP}
+\addcontentsline{toc}{section}{\refname}
+\setlength{\itemsep}{1.3pt plus .4pt minus .4pt}
+\setlength{\parskip}{0pt}
+
+\bibitem[AMY]{AMY} B. Audoux, J.-B. Meilhan and A. Yasuhara,
+\emph{Milnor-type invariants for surface-links and cut-diagrams},
+\arxiv{2109.14578v5}.
+
+\bibitem[BIM]{BIM} M. Basok, S.~O. Ivanov and R. Mikhailov,
+\href{https://doi.org/10.1007/s11856-023-2579-4}{\emph{Homology of the
+pronilpotent completion and cotorsion groups}}, Israel J. Math.
+\textbf{261} (2024), 281--312.
+
+\bibitem[Ba1]{Ba1} G. Baumslag,
+\href{https://doi.org/10.1090/S0002-9947-1967-0217157-3}{\emph{Groups with
+the same lower central sequence as a relatively free group. I. The groups}},
+Trans. Amer. Math. Soc. \textbf{129} (1967), 308--321.
+
+\bibitem[Ba2]{Ba} G. Baumslag,
+\href{https://doi.org/10.1007/3-7643-7447-0_1}{\emph{Parafree groups}},
+in \emph{Infinite Groups: Geometric, Combinatorial and Dynamical Aspects},
+Progr. Math. \textbf{248}, Birkh\"auser, 2005, 1--14.
+
+\bibitem[K3]{K3} R.~\.I. Baykur, R.~C. Kirby and D. Ruberman (eds.),
+\href{https://doi.org/10.1090/surv/295}{\emph{K3: A New Problem List in
+Low-Dimensional Topology}}, Math. Surveys Monogr. \textbf{295}, AMS, 2026.
+\href{https://math.berkeley.edu/sites/default/files/surv-295-ruberman-watermarked-author-pdf.pdf\#page=222}{Problem~4.40}.
+
+\bibitem[Bo]{Bou} A.~K. Bousfield,
+\emph{Homological Localization Towers for Groups and $\pi$-Modules},
+Mem. Amer. Math. Soc. \textbf{10} (1977), no.~186.
+
+\bibitem[BH]{BH} M.~R. Bridson and A. Haefliger,
+\emph{Metric Spaces of Non-Positive Curvature}, Grundlehren Math. Wiss.
+\textbf{319}, Springer, 1999.
+
+\bibitem[BR]{BR} M.~R. Bridson and A.~W. Reid,
+\href{https://doi.org/10.1093/imrn/rnt353}{\emph{Nilpotent completions of
+groups, Grothendieck pairs, and four problems of Baumslag}},
+Int. Math. Res. Not. IMRN \textbf{2015} (2015), 2111--2140.
+
+\bibitem[CF]{CF} J.~C. Cha and S. Friedl,
+\emph{Twisted torsion invariants and link concordance},
+\arxiv{1001.0926}.
+
+\bibitem[CO]{CO} J.~C. Cha and K.~E. Orr,
+\href{https://arxiv.org/abs/2002.03208}{\emph{Transfinite Milnor
+invariants for $3$-manifolds}}, J. Eur. Math. Soc.
+\textbf{26} (2024), 2971--3046.
+
+\bibitem[CP]{CP} J.~C. Cha and M. Powell,
+\href{https://doi.org/10.2140/pjm.2014.272.1}{\emph{Nonconcordant links with homology cobordant zero-framed surgery manifolds}},
+Pacific J. Math. \textbf{272} (2014), 1--33.
+
+\bibitem[C]{C} T.~D. Cochran,
+\href{https://doi.org/10.2307/1999487}{\emph{Slice links in $S^4$}}, Trans. Amer. Math. Soc.
+\textbf{285} (1984), 389--401.
+
+\bibitem[CL]{CL} T.~D. Cochran and J.~P. Levine,
+\href{https://doi.org/10.1016/0040-9383(91)90009-S}{\emph{Homology boundary
+links and the Andrews--Curtis conjecture}}, Topology \textbf{30}
+(1991), 231--239.
+
+\bibitem[COR]{COR} T.~D. Cochran and K.~E. Orr,
+\href{https://doi.org/10.1016/0040-9383(94)90020-5}{\emph{Homology boundary
+links and Blanchfield forms: concordance classification and new
+tangle-theoretic constructions}}, Topology \textbf{33} (1994), 397--427.
+
+\bibitem[DHP]{DHP} C.~W. Davis, S. Harvey and J. Park,
+\emph{Concordance to boundary links and the solvable filtration},
+\arxiv{2305.11268}.
+
+\bibitem[DD]{DD} W. Dicks and M.~J. Dunwoody,
+\href{https://arxiv.org/abs/math/0510151}{\emph{Retracts of vertex sets
+of trees and the almost stability theorem}}, J. Group Theory
+\textbf{10} (2007), 703--721.
+
+\bibitem[FM]{FM} E. Dror Farjoun and R. Mikhailov,
+\href{https://doi.org/10.2140/agt.2018.18.569}{\emph{On the third
+homotopy group of Orr's space}}, Algebr. Geom. Topol.
+\textbf{18} (2018), 569--582.
+
+\bibitem[FaM]{FaM} B. Farb and D. Margalit,
+\href{https://press.princeton.edu/books/hardcover/9780691147949/a-primer-on-mapping-class-groups}{\emph{A Primer on Mapping Class Groups}},
+Princeton Math. Ser. \textbf{49}, Princeton Univ. Press, 2012.
+
+\bibitem[FK]{FK} S.~P. Fisher and K. Klinge,
+\emph{Dimension drop in residual chains}, \arxiv{2410.08153}.
+
+\bibitem[FNOP]{FNOP} S. Friedl, M. Nagel, P. Orson and M. Powell,
+\href{https://nyjm.albany.edu/m/2025/6p.pdf}{\emph{The foundations of four-manifold theory in the topological category}},
+NYJM Monographs \textbf{6} (2025).
+
+\bibitem[HW]{HW} F. Haglund and D.~T. Wise,
+\emph{Special cube complexes}, Geom. Funct. Anal.
+\textbf{17} (2008), 1551--1620.
+
+\bibitem[HT]{HT} S. Harvey and E. Tweedy,
+\href{https://doi.org/10.4171/GGD/532}{\emph{Co-rank of weakly parafree $3$-manifold groups}},
+Groups Geom. Dyn. \textbf{14} (2020), 25--39.
+
+\bibitem[Hi1]{Hi1} J.~A. Hillman,
+\href{https://doi.org/10.1017/S0004972700023248}{\emph{A non-homology boundary
+link with zero Alexander polynomial}}, Bull. Austral. Math. Soc.
+\textbf{16} (1977), 229--236.
+
+\bibitem[Hi2]{Hi2} J.~A. Hillman,
+\href{https://doi.org/10.1017/S0004972700011266}{\emph{Trivializing ribbon
+links by Kirby moves}}, Bull. Austral. Math. Soc. \textbf{21} (1980), 21--28.
+
+\bibitem[HRR]{HRR} D.~F. Holt, S. Rees and C.~E. R\"over,
+\href{https://doi.org/10.1017/9781316588246}{\emph{Groups, Languages and
+Automata}}, London Math. Soc. Student Texts \textbf{88}, Cambridge Univ.
+Press, 2017.
+
+\bibitem[IO]{IO} K. Igusa and K.~E. Orr,
+\href{https://doi.org/10.1016/S0040-9383(00)00002-1}{\emph{Links, pictures
+and the homology of nilpotent groups}}, Topology \textbf{40} (2001), 1125--1166.
+
+\bibitem[IoM]{IoM} V. Ionin and R. Mikhailov,
+\emph{The Parafree Conjecture for Lie rings and associative algebras},
+preprint, \arxiv{2608.20570v2}.
+
+\bibitem[IM]{IM} S.~O. Ivanov and R. Mikhailov,
+\href{https://doi.org/10.1112/S0010437X1800739X}{\emph{On discrete
+homology of a free pro-$p$-group}}, Compos. Math. \textbf{154} (2018),
+2195--2204.
+
+\bibitem[IMZ]{IMZ} S.~O. Ivanov, R. Mikhailov and A. Zaikovskii,
+\href{https://doi.org/10.1016/j.jalgebra.2020.05.031}{\emph{Homological
+properties of parafree Lie algebras}}, J. Algebra \textbf{560} (2020),
+1092--1106.
+
+\bibitem[JM]{JM} A. Jaikin-Zapirain and I. Morales,
+\href{https://doi.org/10.1112/jlms.12937}{\emph{Parafree graphs of
+groups with cyclic edge groups}}, J. Lond. Math. Soc. (2)
+\textbf{109} (2024), e12937.
+
+\bibitem[Jo]{Jo} D. Johnson,
+\href{https://doi.org/10.1112/jlms/s2-22.2.365}{\emph{Spin structures and quadratic forms on surfaces}},
+J. Lond. Math. Soc. (2) \textbf{22} (1980), 365--373.
+
+\bibitem[Ka]{Ka} I. Kapovich,
+\href{https://doi.org/10.1515/jgth.2003.002}{\emph{The Frattini subgroups
+of subgroups of hyperbolic groups}}, J. Group Theory
+\textbf{6} (2003), \mbox{115--126}.
+
+\bibitem[KT]{KT} C. Kassel and V. Turaev,
+\href{https://web.math.ucsb.edu/~bigelow/books/kasselturaev.pdf}{\emph{Braid Groups}},
+Graduate Texts in Math. \textbf{247}, Springer, 2008.
+
+\bibitem[KM]{KM} M.~A. Kervaire and J.~W. Milnor,
+\href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/kervaire-milnor.pdf}{\emph{Groups of homotopy spheres. I}},
+Ann. of Math. (2) \textbf{77} (1963), 504--537.
+
+\bibitem[KN]{KN} E.~I. Khukhro and V.~D. Mazurov (eds.),
+\emph{Unsolved Problems in Group Theory. The Kourovka Notebook},
+21st ed., Novosibirsk, 2026, \arxiv{1401.0300v52}.
+
+\bibitem[K2]{Kir} R.~C. Kirby (ed.),
+\href{https://drive.google.com/file/d/1G328znElRYagGlQjzgR_wVp5UCEuQWTV/view}{\emph{Problems in low-dimensional topology}},
+in \emph{Geometric Topology} (Athens, GA, 1993), AMS/IP Stud. Adv. Math.
+\textbf{2.2}, AMS, 1997, 35--473. Problems~1.56, 1.96, 3.78 and~3.79.
+
+\bibitem[KA]{Atlas} \emph{The Knot Atlas},
+\href{https://katlas.org/wiki/L5a1}{Whitehead link $L5a1$} and
+\href{https://katlas.org/wiki/5_2}{knot $5_2$}.
+
+\bibitem[LD]{LD} J.-Y. Le Dimet,
+\href{https://doi.org/10.24033/msmf.333}{\emph{Cobordisme d'enlacements
+de disques}}, M\'em. Soc. Math. France (N.S.) \textbf{32} (1988).
+
+\bibitem[Le]{Le} J.~P. Levine,
+\href{https://doi.org/10.1007/BF01393697}{\emph{Link concordance and
+algebraic closure, II}}, Invent. Math. \textbf{96} (1989), 571--592.
+
+\bibitem[LO]{LO} J. Levine and K.~E. Orr,
+\href{https://www.brandeis.edu/mathematics/docs/levinepapers/surgery-applications.pdf}{\emph{A survey of applications of surgery to knot and link theory}},
+in \emph{Surveys on Surgery Theory}, Vol.~1, Ann. of Math. Stud.
+\textbf{145}, Princeton Univ. Press, 2000, 345--364.
+
+\bibitem[L1]{Li1} M. Linton,
+\emph{The geometry of subgroups of mapping tori of free groups},
+\arxiv{2510.03145}.
+
+\bibitem[L2]{Li2} M. Linton,
+\emph{Embedding finitely generated free-by-cyclic groups in
+\{finitely generated free\}-by-cyclic groups}, \arxiv{2510.10178}.
+
+\bibitem[Ma]{Ma} A.~I. Mal'tsev,
+\href{https://www.mathnet.ru/eng/sm6007}{\emph{Generalized nilpotent
+algebras and their associated groups}}, Mat. Sb. (N.S.)
+\textbf{25(67)} (1949), 347--366 (in Russian).
+
+\bibitem[Mi1]{Mi1} J. Milnor,
+\href{https://doi.org/10.2307/1969685}{\emph{Link groups}},
+Ann. of Math. (2) \textbf{59} (1954), 177--195.
+
+\bibitem[Mi2]{Mi2} J. Milnor,
+\href{https://doi.org/10.1515/9781400879915-022}{\emph{Isotopy of links}},
+in \emph{Algebraic Geometry and Topology}, Princeton Univ. Press,
+1957, 280--306.
+
+\bibitem[Mi3]{MiS} J. Milnor,
+\href{https://doi.org/10.5169/seals-38784}{\emph{Spin structures on manifolds}},
+Enseign. Math. (2) \textbf{9} (1963), 198--203.
+
+\bibitem[Mo]{Mo} I. Morales,
+\href{https://doi.org/10.1007/s00208-023-02785-6}{\emph{On the profinite
+rigidity of free and surface groups}}, Math. Ann. \textbf{390} (2024),
+1507--1540.
+
+\bibitem[OS]{OS} B. Okun and K. Schreve,
+\emph{Orders and fibering}, \arxiv{2403.16102v3}.
+
+\bibitem[Or]{Or} K.~E. Orr,
+\href{https://doi.org/10.1007/BF02564461}{\emph{New link invariants and
+applications}}, Comment. Math. Helv. \textbf{62} (1987), 542--560.
+
+\bibitem[Pa]{Pa} L. Paris, \emph{Residual $p$ properties of mapping class
+groups and surface groups}, \arxiv{math/0703703}.
+
+\bibitem[Sa]{Sa} T. Sakasai,
+\href{https://doi.org/10.2140/agt.2006.6.603}{\emph{Homology cylinders and
+the acyclic closure of a free group}}, Algebr. Geom. Topol.
+\textbf{6} (2006), 603--631.
+
+\bibitem[Se]{Se} J.-P. Serre, \href{https://doi.org/10.1007/978-3-642-61856-7}{\emph{Trees}}, Springer, 1980.
+
+\bibitem[Sm]{Sm} S. Smale,
+\href{https://www.maths.gla.ac.uk/~mpowell/Smale-diff-comb.pdf}{\emph{Differentiable and combinatorial structures on manifolds}},
+Ann. of Math. (2) \textbf{74} (1961), 498--502.
+
+\bibitem[So]{So} M. Song,
+\href{https://doi.org/10.2140/agt.2016.16.899}{\emph{Invariants and structures of the homology cobordism group of homology cylinders}},
+Algebr. Geom. Topol. \textbf{16} (2016), 899--943.
+
+\bibitem[St]{St} J. Stallings,
+\href{https://doi.org/10.1016/0021-8693(65)90017-7}{\emph{Homology and central series of groups}}, J. Algebra
+\textbf{2} (1965), 170--181.
+
+\bibitem[St2]{Ends} J.~R. Stallings,
+\href{https://doi.org/10.2307/1970577}{\emph{On torsion-free groups with infinitely many ends}},
+Ann. of Math. (2) \textbf{88} (1968), 312--334.
+
+\bibitem[TI]{TI} A. Tursunbaev and E. Ignatev,
+\emph{The strong parafree conjecture and the Baumslag--Mikhailov problem},
+\arxiv{2612.22867}.
+\end{thebibliography}
+\endgroup
+
+\par\addvspace{1.5\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\pdfbookmark[1]{Author information}{authoraffiliations}
+\small\raggedright
+\newcommand{\authoremail}[1]{\mbox{(\href{mailto:#1}{\texttt{#1}})}}
+\textsc{Vasily Ionin} \authoremail{ionin.code@gmail.com}\\
+Saint Petersburg Department of Steklov Mathematical Institute,\\
+27~Fontanka, St.~Petersburg, 191023, Russia\par
+\medskip
+\textsc{Sergei O.~Ivanov} \authoremail{ivanov.s.o.1986@gmail.com}\par
+\medskip
+\textsc{Artem Kuzminskiy} \authoremail{artem.kuzminskiy@yandex.ru}
+and \textsc{Roman Mikhailov}\\
+Saint Petersburg State University,\\
+7--9~Universitetskaya Embankment, St.~Petersburg, 199034, Russia
+\end{minipage}
+\end{document}
